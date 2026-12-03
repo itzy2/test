@@ -1,330 +1,391 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORBIS TEST 管理者ページ</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+:root{
+  --ink:#17243b;
+  --muted:#68758a;
+  --line:#e3e9f1;
+  --navy:#101f3d;
+  --blue:#2457d6;
+  --paper:#fff;
+  --canvas:#f3f6fb;
+  --green:#087f68;
+  --red:#c43b4d;
 }
-
-body {
-  margin: 0;
-  background: #f1f5f9;
-  color: #172033;
-  font-family: Arial, "Noto Sans JP", sans-serif;
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:Inter,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  line-height:1.6;
 }
-
-header {
-  background: #172554;
-  color: white;
-  padding: 22px;
+header{
+  background:linear-gradient(115deg,#101f3d 0%,#183a70 58%,#2457a6 100%);
+  color:white;
+  padding:30px max(22px,calc((100% - 1320px)/2));
+  position:relative;
+  overflow:hidden;
 }
-
-header h1 {
-  margin: 0;
-  font-size: 23px;
+header:after{
+  content:"";
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:7%;
+  top:-210px;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06;
 }
-
-header p {
-  margin: 7px 0 0;
-  color: #dbeafe;
-  font-size: 13px;
+header h1{
+  margin:0;
+  font-size:clamp(22px,3vw,30px);
+  font-weight:800;
+  letter-spacing:.04em;
+  position:relative;
+  z-index:1;
 }
-
-main {
-  max-width: 1350px;
-  margin: 25px auto;
-  padding: 0 15px;
+header p{
+  margin:7px 0 0;
+  font-size:13px;
+  color:#d7e6ff;
+  letter-spacing:.04em;
+  position:relative;
+  z-index:1;
 }
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 8px #00000010;
+main{
+  max-width:1320px;
+  margin:28px auto 60px;
+  padding:0 22px;
 }
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 8px 26px #15284a0a;
 }
-
-h3 {
-  font-size: 17px;
-  margin-top: 24px;
+h2{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.015em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
 }
-
-label {
-  display: block;
-  font-weight: bold;
-  font-size: 14px;
-  margin: 10px 0 5px;
+h2:before{
+  content:"";
+  display:block;
+  width:4px;
+  height:21px;
+  border-radius:5px;
+  background:var(--blue);
 }
-
-input,
-select,
-textarea {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
-  background: white;
-  color: #172033;
-  font-size: 15px;
-  margin: 5px 0 14px;
+h3{
+  font-size:16px;
+  font-weight:800;
+  color:#233653;
+  margin:22px 0 12px;
 }
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px #2563eb20;
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:#41516a;
+  margin:12px 0 6px;
 }
-
-textarea {
-  min-height: 130px;
-  resize: vertical;
-  line-height: 1.7;
+input,select,textarea{
+  display:block;
+  width:100%;
+  border:1px solid #d5deea;
+  border-radius:10px;
+  padding:12px 14px;
+  background:#fbfcfe;
+  color:var(--ink);
+  font-size:14px;
+  margin:5px 0 14px;
+  transition:.18s;
 }
-
-button {
-  background: #1d4ed8;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 16px;
-  font-size: 14px;
-  cursor: pointer;
-  margin: 3px;
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:#4b78e8;
+  box-shadow:0 0 0 4px #2457d615;
 }
-
-button:hover {
-  opacity: 0.88;
+textarea{
+  min-height:130px;
+  resize:vertical;
+  line-height:1.7;
 }
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+button{
+  border:0;
+  border-radius:9px;
+  padding:10px 16px;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.01em;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+  margin:3px;
+  box-shadow:0 3px 8px #2457d626;
+  transition:transform .15s,opacity .15s;
 }
-
-button.secondary {
-  background: #475569;
+button:hover{
+  opacity:1;
+  transform:translateY(-1px);
 }
-
-button.green {
-  background: #0f766e;
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
 }
-
-button.red {
-  background: #b91c1c;
+button.secondary{
+  background:#e9eef6;
+  color:#34445e;
+  box-shadow:none;
 }
-
-.hidden {
-  display: none !important;
+button.green{
+  background:var(--green);
+  box-shadow:0 3px 8px #087f6826;
 }
-
-.toolbar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+button.red{background:var(--red)}
+.hidden{display:none!important}
+.toolbar{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  background:transparent;
+  border:0;
+  padding:0;
+  box-shadow:none;
 }
-
-.stat {
-  background: #eff6ff;
-  border-radius: 10px;
-  padding: 16px;
+.stat{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:19px 21px;
+  position:relative;
+  overflow:hidden;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
 }
-
-.stat strong {
-  display: block;
-  font-size: 27px;
-  margin-top: 8px;
+.stat:after{
+  content:"";
+  position:absolute;
+  right:-18px;
+  bottom:-36px;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:#edf4ff;
 }
-
-.table-wrap {
-  overflow-x: auto;
+.stat strong{
+  display:block;
+  font-size:32px;
+  color:var(--navy);
+  font-weight:800;
+  line-height:1.2;
+  margin-top:8px;
+  position:relative;
+  z-index:1;
 }
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  background: white;
+.table-wrap{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:auto;
 }
-
-th,
-td {
-  padding: 11px;
-  border-bottom: 1px solid #e2e8f0;
-  text-align: left;
-  font-size: 14px;
-  vertical-align: top;
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:900px;
+  background:white;
 }
-
-th {
-  background: #f8fafc;
-  white-space: nowrap;
+th,td{
+  padding:13px 12px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  font-size:13px;
+  vertical-align:middle;
 }
-
-.small {
-  font-size: 13px;
-  color: #64748b;
+th{
+  background:#f5f8fc;
+  color:#465873;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  white-space:nowrap;
 }
-
-.error {
-  color: #b91c1c;
-  white-space: pre-wrap;
-  margin-top: 10px;
+tbody tr:hover{background:#f8fbff}
+tbody tr:last-child td{border-bottom:0}
+.small{
+  font-size:13px;
+  color:var(--muted);
 }
-
-.success {
-  color: #15803d;
-  white-space: pre-wrap;
-  margin-top: 10px;
+.error{
+  color:#b91c1c;
+  white-space:pre-wrap;
+  margin-top:10px;
 }
-
-.detail-box {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 18px;
-  margin: 12px 0;
+.success{
+  color:#15803d;
+  white-space:pre-wrap;
+  margin-top:10px;
 }
-
-.answer {
-  padding: 13px;
-  border-bottom: 1px solid #e2e8f0;
-  line-height: 1.7;
+.detail-box{
+  background:#fbfcff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+  margin:12px 0;
 }
-
-.good {
-  color: #15803d;
-  font-weight: bold;
+.answer{
+  padding:14px 4px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  line-height:1.7;
 }
-
-.bad {
-  color: #dc2626;
-  font-weight: bold;
+.answer:last-child{border-bottom:0}
+.good{
+  color:#08765f;
+  font-weight:800;
 }
-
-.comment {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 15px;
-  line-height: 1.8;
-  margin-top: 15px;
-  white-space: pre-wrap;
+.bad{
+  color:#c43b4d;
+  font-weight:800;
 }
-
-.edit-card {
-  background: #f8fafc;
-  border: 2px solid #94a3b8;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 18px;
+.comment{
+  background:#f3f7ff;
+  border:1px solid #dbe7ff;
+  border-radius:12px;
+  padding:17px;
+  line-height:1.85;
+  margin-top:15px;
+  white-space:pre-wrap;
 }
-
-.edit-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 18px;
+.edit-card{
+  background:#f8faff;
+  border:1px solid #d6e1f2;
+  border-radius:14px;
+  padding:20px;
+  margin-top:18px;
 }
-
-.edit-field {
-  min-width: 0;
+.edit-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 18px;
 }
-
-.edit-field.full {
-  grid-column: 1 / -1;
+.edit-field{min-width:0}
+.edit-field.full{grid-column:1/-1}
+.edit-field input,.edit-field textarea{
+  border:1px solid #d2dceb;
+  background:white;
 }
-
-.edit-field input,
-.edit-field textarea {
-  border: 2px solid #94a3b8;
-  background: white;
+.edit-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
 }
-
-.edit-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 15px;
+.status-label{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:30px;
+  background:#e8f7f2;
+  color:#08765f;
+  font-size:12px;
+  font-weight:800;
 }
-
-.status-label {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 6px;
-  background: #e2e8f0;
-  font-size: 12px;
+#loginCard{
+  max-width:480px;
+  margin:70px auto;
 }
+#loginBtn{
+  width:100%;
+  margin:12px 0 0;
+  padding:13px;
+}
+#emptyMessage{padding:12px 2px}
 
-@media (max-width: 700px) {
-  .edit-grid {
-    grid-template-columns: 1fr;
+@media(max-width:760px){
+  main{
+    padding:0 12px;
+    margin-top:16px;
   }
-
-  .edit-field.full {
-    grid-column: auto;
+  header{padding:23px 17px}
+  .card{
+    padding:17px;
+    border-radius:13px;
   }
-
-  main {
-    padding: 0 9px;
+  .stats{grid-template-columns:1fr}
+  .stat{padding:15px}
+  .stat strong{font-size:27px}
+  .toolbar{align-items:flex-start}
+  .toolbar>div{
+    display:flex;
+    flex-wrap:wrap;
   }
-
-  .card {
-    padding: 14px;
-  }
+  .edit-grid{grid-template-columns:1fr}
+  .edit-field.full{grid-column:auto}
 }
 
-@media print {
-  @page {
-    size: A4 landscape;
-    margin: 12mm;
+@media print{
+  @page{
+    size:A4 landscape;
+    margin:10mm;
   }
-
-  body {
-    background: white;
+  body{
+    background:#fff!important;
+    color:#111;
   }
-
-  header,
-  .no-print {
-    display: none !important;
+  header,.no-print{display:none!important}
+  main{
+    max-width:none;
+    margin:0;
+    padding:0;
   }
-
-  main {
-    max-width: none;
-    margin: 0;
-    padding: 0;
+  .card{
+    box-shadow:none;
+    border:0;
+    border-radius:0;
+    padding:0;
+    margin:0 0 10px;
+    break-inside:avoid;
   }
-
-  .card {
-    box-shadow: none;
-    border: 0;
-    padding: 0;
+  .stats{display:none}
+  table{
+    min-width:0;
+    width:100%;
   }
-
-  th,
-  td {
-    font-size: 10px;
-    padding: 6px;
+  th,td{
+    font-size:9px;
+    padding:5px 6px;
+    border:1px solid #cbd2dc;
+  }
+  th{
+    background:#edf1f6!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .table-wrap{
+    overflow:visible;
+    border:0;
   }
 }
 </style>
@@ -333,16 +394,20 @@ th {
 <body>
 
 <header>
-  <h1>ORBIS TEST 管理者ページ</h1>
-  <p>受験結果・成績編集・回答確認・印刷管理</p>
+  <h1>
+    ORBIS TEST
+    <span style="font-size:.62em;font-weight:500;opacity:.88">
+      ADMINISTRATION
+    </span>
+  </h1>
+  <p>管理者コンソール　｜　受験結果・成績管理・回答確認・帳票出力</p>
 </header>
 
 <main>
 
-<!-- 管理者ログイン -->
-
 <section id="loginCard" class="card">
   <h2>管理者ログイン</h2>
+  <p class="small">登録済みの管理者アカウントでログインしてください。</p>
 
   <label for="email">メールアドレス</label>
   <input
@@ -361,24 +426,18 @@ th {
   >
 
   <button id="loginBtn" onclick="login()">ログイン</button>
-
   <div id="message" class="error"></div>
 </section>
-
-
-<!-- 管理者ダッシュボード -->
 
 <section id="dashboard" class="hidden">
 
   <div class="card no-print">
     <div class="toolbar">
       <h2>管理者メニュー</h2>
-
       <div>
         <button class="secondary" onclick="loadResults()">
           最新情報に更新
         </button>
-
         <button class="secondary" onclick="logout()">
           ログアウト
         </button>
@@ -390,28 +449,20 @@ th {
     </button>
   </div>
 
-
-  <!-- 集計 -->
-
   <div class="card stats">
     <div class="stat">
       受験記録
       <strong id="totalCount">0</strong>
     </div>
-
     <div class="stat">
       提出済み
       <strong id="submittedCount">0</strong>
     </div>
-
     <div class="stat">
       受験中
       <strong id="ongoingCount">0</strong>
     </div>
   </div>
-
-
-  <!-- 検索 -->
 
   <div class="card no-print">
     <h2>受験者検索・絞り込み</h2>
@@ -429,9 +480,6 @@ th {
       oninput="renderResults()"
     >
   </div>
-
-
-  <!-- 成績一覧 -->
 
   <div class="card">
     <h2>受験者の成績一覧</h2>
@@ -452,13 +500,11 @@ th {
             <th class="no-print">操作</th>
           </tr>
         </thead>
-
         <tbody id="resultsBody"></tbody>
       </table>
     </div>
 
     <p id="emptyMessage" class="small"></p>
-
     <p class="small">
       ※平均点は管理者が編集できます。未編集の場合は参考値を表示します。
       実際の全受験者の平均点ではありません。
@@ -466,13 +512,10 @@ th {
   </div>
 
 </section>
-
 </main>
-
 
 <script>
 "use strict";
-
 
 /* =====================================
    Supabase設定
@@ -492,7 +535,6 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-
 /* =====================================
    データ保存用
 ===================================== */
@@ -500,7 +542,6 @@ const db = window.supabase.createClient(
 let attempts = [];
 let questions = [];
 let filteredAttempts = [];
-
 
 /* =====================================
    共通処理
@@ -519,28 +560,21 @@ function escapeHTML(value) {
   );
 }
 
-
 function showMessage(message) {
   document.getElementById("message").textContent = message;
 }
 
-
 function formatDate(value) {
   if (!value) return "-";
-
   const date = new Date(value);
-
   if (isNaN(date.getTime())) return "-";
-
   return date.toLocaleString("ja-JP");
 }
-
 
 function toLocalDateTime(value) {
   if (!value) return "";
 
   const date = new Date(value);
-
   if (isNaN(date.getTime())) return "";
 
   const year = date.getFullYear();
@@ -552,14 +586,12 @@ function toLocalDateTime(value) {
   return `${year}-${month}-${day}T${hour}:${minute}`;
 }
 
-
 /* =====================================
    参考平均点
 ===================================== */
 
 function seededNumber(seed, min, max, salt) {
   let hash = 2166136261;
-
   const text = String(seed) + "|" + salt;
 
   for (let i = 0; i < text.length; i++) {
@@ -572,10 +604,11 @@ function seededNumber(seed, min, max, salt) {
   );
 }
 
-
 function referenceStats(attempt) {
-  if (attempt.admin_reference_average !== null &&
-      attempt.admin_reference_average !== undefined) {
+  if (
+    attempt.admin_reference_average !== null &&
+    attempt.admin_reference_average !== undefined
+  ) {
     return {
       average: Number(attempt.admin_reference_average)
     };
@@ -591,7 +624,6 @@ function referenceStats(attempt) {
     average: seededNumber(seed, 60, 80, "average")
   };
 }
-
 
 /* =====================================
    問題数・得点
@@ -614,7 +646,6 @@ function questionCountFor(attempt) {
   return Number(attempt.total_questions || 0);
 }
 
-
 function scoreFor(attempt) {
   if (
     attempt.admin_score_override !== null &&
@@ -625,8 +656,11 @@ function scoreFor(attempt) {
 
   const total = questionCountFor(attempt);
 
-  if (!total || attempt.correct_count === null ||
-      attempt.correct_count === undefined) {
+  if (
+    !total ||
+    attempt.correct_count === null ||
+    attempt.correct_count === undefined
+  ) {
     return null;
   }
 
@@ -634,7 +668,6 @@ function scoreFor(attempt) {
     Number(attempt.correct_count) / total * 100
   );
 }
-
 
 function commentFor(attempt) {
   if (attempt.admin_comment) {
@@ -666,7 +699,6 @@ function commentFor(attempt) {
   return "今回の試験は、これからの学習方法を見直す良い機会です。解けなかった問題を一問ずつ整理し、少しずつ理解を積み重ねていきましょう。";
 }
 
-
 /* =====================================
    ログイン
 ===================================== */
@@ -687,7 +719,6 @@ async function login() {
   }
 
   button.disabled = true;
-
   showMessage("ログインしています...");
 
   try {
@@ -709,7 +740,6 @@ async function login() {
     button.disabled = false;
   }
 }
-
 
 /* =====================================
    管理者確認
@@ -745,7 +775,6 @@ async function checkAdmin() {
   await loadResults();
 }
 
-
 /* =====================================
    結果読み込み
 ===================================== */
@@ -759,7 +788,6 @@ async function loadResults() {
       "結果を取得できませんでした。\n" +
       error.message
     );
-
     return;
   }
 
@@ -783,7 +811,6 @@ async function loadResults() {
     document.getElementById("examFilter");
 
   const previousValue = filter.value;
-
   const examMap = new Map();
 
   attempts.forEach(attempt => {
@@ -800,18 +827,14 @@ async function loadResults() {
 
   examMap.forEach((title, code) => {
     const option = document.createElement("option");
-
     option.value = code;
     option.textContent = title;
-
     filter.appendChild(option);
   });
 
   filter.value = previousValue;
-
   renderResults();
 }
-
 
 /* =====================================
    一覧表示
@@ -867,21 +890,12 @@ function renderResults() {
 
     row.innerHTML = `
       <td>${escapeHTML(attempt.member_number || "-")}</td>
-
       <td>${escapeHTML(attempt.full_name || "氏名不明")}</td>
-
       <td>${escapeHTML(title)}</td>
-
       <td>${escapeHTML(attempt.correct_count ?? "-")}</td>
-
       <td>${escapeHTML(total)}</td>
-
-      <td>
-        ${score === null ? "-" : score + "点／100点"}
-      </td>
-
+      <td>${score === null ? "-" : score + "点／100点"}</td>
       <td>${average}点</td>
-
       <td>
         ${
           difference === null
@@ -890,18 +904,15 @@ function renderResults() {
               difference + "点"
         }
       </td>
-
       <td>
         <span class="status-label">
           ${submitted ? "提出済み" : "受験中"}
         </span>
       </td>
-
       <td class="no-print">
         <button onclick="toggleDetail(${index})">
           詳細
         </button>
-
         <button class="green"
           onclick="printIndividual(${index})">
           個人票印刷
@@ -912,23 +923,17 @@ function renderResults() {
     body.appendChild(row);
 
     const detailRow = document.createElement("tr");
-
     detailRow.id = "detail-" + index;
     detailRow.className = "hidden";
 
     const detailCell = document.createElement("td");
-
     detailCell.colSpan = 10;
-
-    detailCell.innerHTML =
-      detailHTML(attempt, index);
+    detailCell.innerHTML = detailHTML(attempt, index);
 
     detailRow.appendChild(detailCell);
-
     body.appendChild(detailRow);
   });
 }
-
 
 /* =====================================
    詳細表示
@@ -942,7 +947,6 @@ function toggleDetail(index) {
     element.classList.toggle("hidden");
   }
 }
-
 
 function detailHTML(attempt, index) {
   const score = scoreFor(attempt);
@@ -960,7 +964,6 @@ function detailHTML(attempt, index) {
 
   return `
     <div class="detail-box">
-
       <h3>受験者情報</h3>
 
       <p>
@@ -1005,7 +1008,6 @@ function detailHTML(attempt, index) {
 
       <div class="comment">
         <b>管理者コメント・講評</b>
-
         <p>${escapeHTML(commentFor(attempt))}</p>
       </div>
 
@@ -1018,13 +1020,10 @@ function detailHTML(attempt, index) {
       <div id="edit-area-${index}" class="hidden"></div>
 
       <h3>受験者の回答内容</h3>
-
       ${renderAnswerList(attempt)}
-
     </div>
   `;
 }
-
 
 /* =====================================
    編集フォーム
@@ -1032,7 +1031,6 @@ function detailHTML(attempt, index) {
 
 function openEditForm(index) {
   const attempt = filteredAttempts[index];
-
   if (!attempt) return;
 
   const area =
@@ -1060,7 +1058,6 @@ function openEditForm(index) {
 
   area.innerHTML = `
     <div class="edit-card">
-
       <h3>成績編集画面</h3>
 
       <p class="small">
@@ -1154,9 +1151,7 @@ function openEditForm(index) {
 
         <div class="edit-field full">
           <label>管理者コメント・講評</label>
-          <textarea
-            id="edit-comment-${index}"
-          >${escapeHTML(comment)}</textarea>
+          <textarea id="edit-comment-${index}">${escapeHTML(comment)}</textarea>
         </div>
 
       </div>
@@ -1179,11 +1174,9 @@ function openEditForm(index) {
           キャンセル
         </button>
       </div>
-
     </div>
   `;
 }
-
 
 function closeEditForm(index) {
   const area =
@@ -1195,14 +1188,12 @@ function closeEditForm(index) {
   }
 }
 
-
 /* =====================================
    編集内容の保存
 ===================================== */
 
 async function saveEdit(index) {
   const attempt = filteredAttempts[index];
-
   if (!attempt) return;
 
   const getValue = id =>
@@ -1331,7 +1322,6 @@ async function saveEdit(index) {
     }
 
     alert("成績を保存しました。");
-
     await loadResults();
 
   } catch (error) {
@@ -1342,7 +1332,6 @@ async function saveEdit(index) {
     button.textContent = "変更を保存";
   }
 }
-
 
 /* =====================================
    回答内容
@@ -1358,7 +1347,6 @@ function getAnswerMap(attempt) {
 
   return {};
 }
-
 
 function selectedAnswer(attempt, question) {
   const answers = getAnswerMap(attempt);
@@ -1385,7 +1373,6 @@ function selectedAnswer(attempt, question) {
   return value;
 }
 
-
 function renderAnswerList(attempt) {
   const examQuestions = questions
     .filter(q => q.exam_id === attempt.exam_id)
@@ -1400,7 +1387,6 @@ function renderAnswerList(attempt) {
       <p class="small">
         問題情報が取得できませんでした。
       </p>
-
       <pre>${escapeHTML(
         JSON.stringify(attempt.answers || {}, null, 2)
       )}</pre>
@@ -1425,10 +1411,7 @@ function renderAnswerList(attempt) {
 
     return `
       <div class="answer">
-
-        <b>
-          第${escapeHTML(question.question_number)}問
-        </b>
+        <b>第${escapeHTML(question.question_number)}問</b>
 
         <p>
           ${escapeHTML(question.question_text || "")}
@@ -1453,12 +1436,10 @@ function renderAnswerList(attempt) {
                 : "不正解"
           }
         </p>
-
       </div>
     `;
   }).join("");
 }
-
 
 /* =====================================
    成績一覧の印刷
@@ -1489,21 +1470,12 @@ function printList() {
     return `
       <tr>
         <td>${escapeHTML(attempt.member_number || "-")}</td>
-
         <td>${escapeHTML(attempt.full_name || "-")}</td>
-
         <td>${escapeHTML(title)}</td>
-
         <td>${escapeHTML(attempt.correct_count ?? "-")}</td>
-
         <td>${escapeHTML(questionCountFor(attempt))}</td>
-
-        <td>
-          ${score === null ? "-" : score + "点／100点"}
-        </td>
-
+        <td>${score === null ? "-" : score + "点／100点"}</td>
         <td>${average}点</td>
-
         <td>
           ${
             difference === null
@@ -1512,7 +1484,6 @@ function printList() {
                 difference + "点"
           }
         </td>
-
         <td>${escapeHTML(formatDate(attempt.submitted_at))}</td>
       </tr>
     `;
@@ -1535,7 +1506,6 @@ function printList() {
           <th>提出日時</th>
         </tr>
       </thead>
-
       <tbody>
         ${tableRows}
       </tbody>
@@ -1545,14 +1515,12 @@ function printList() {
   openPrintWindow("オルビステスト 成績一覧", html);
 }
 
-
 /* =====================================
    個人別成績表の印刷
 ===================================== */
 
 function printIndividual(index) {
   const attempt = filteredAttempts[index];
-
   if (!attempt) return;
 
   const score = scoreFor(attempt);
@@ -1576,54 +1544,42 @@ function printIndividual(index) {
 
     <table>
       <tbody>
-
         <tr>
           <th>受験番号</th>
           <td>${escapeHTML(attempt.member_number || "-")}</td>
         </tr>
-
         <tr>
           <th>氏名</th>
           <td>${escapeHTML(attempt.full_name || "-")}</td>
         </tr>
-
         <tr>
           <th>試験名</th>
           <td>${escapeHTML(title)}</td>
         </tr>
-
         <tr>
           <th>受験日時</th>
           <td>${escapeHTML(formatDate(examDate))}</td>
         </tr>
-
         <tr>
           <th>提出日時</th>
           <td>${escapeHTML(formatDate(attempt.submitted_at))}</td>
         </tr>
-
         <tr>
           <th>正解数</th>
           <td>${escapeHTML(attempt.correct_count ?? "-")}</td>
         </tr>
-
         <tr>
           <th>問題数</th>
           <td>${escapeHTML(total)}</td>
         </tr>
-
         <tr>
           <th>得点</th>
-          <td>
-            ${score === null ? "-" : score + "点／100点"}
-          </td>
+          <td>${score === null ? "-" : score + "点／100点"}</td>
         </tr>
-
         <tr>
           <th>参考平均点</th>
           <td>${average}点</td>
         </tr>
-
         <tr>
           <th>平均点との差</th>
           <td>
@@ -1635,7 +1591,6 @@ function printIndividual(index) {
             }
           </td>
         </tr>
-
       </tbody>
     </table>
 
@@ -1645,13 +1600,11 @@ function printIndividual(index) {
     </div>
 
     <h3>回答内容・正誤</h3>
-
     ${renderAnswerList(attempt)}
   `;
 
   openPrintWindow("オルビステスト 成績表", html);
 }
-
 
 /* =====================================
    印刷画面
@@ -1666,93 +1619,148 @@ function openPrintWindow(title, content) {
       "印刷画面が開けません。\n" +
       "ブラウザのポップアップを許可してください。"
     );
-
     return;
   }
 
   printWindow.document.write(`
     <!DOCTYPE html>
     <html lang="ja">
-
     <head>
       <meta charset="UTF-8">
-
       <title>${escapeHTML(title)}</title>
 
       <style>
-        body {
-          font-family: Arial, "Noto Sans JP", sans-serif;
-          color: #111;
-          padding: 20px;
+        *{box-sizing:border-box}
+        body{
+          font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+          color:#172033;
+          padding:0;
+          margin:0;
+          font-size:11px;
+          line-height:1.65;
         }
-
-        h1,
-        h2 {
-          text-align: center;
+        .print-head{
+          border-bottom:3px solid #183b70;
+          padding:0 0 12px;
+          margin-bottom:18px;
+          display:flex;
+          justify-content:space-between;
+          align-items:flex-end;
         }
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin: 18px 0;
+        .print-brand{
+          font-size:11px;
+          font-weight:800;
+          letter-spacing:.12em;
+          color:#254d83;
         }
-
-        th,
-        td {
-          border: 1px solid #555;
-          padding: 8px;
-          text-align: left;
-          font-size: 12px;
+        .print-brand strong{
+          display:block;
+          font-size:23px;
+          letter-spacing:.04em;
+          color:#14294a;
         }
-
-        th {
-          background: #f1f5f9;
+        .print-date{
+          font-size:10px;
+          color:#64748b;
         }
-
-        .comment {
-          border: 1px solid #777;
-          padding: 12px;
-          line-height: 1.8;
-          margin: 16px 0;
-          white-space: pre-wrap;
+        h1,h2{
+          text-align:center;
+          margin:8px 0 18px;
+          font-size:21px;
+          letter-spacing:.04em;
         }
-
-        .answer {
-          border-bottom: 1px solid #bbb;
-          padding: 8px 0;
-          line-height: 1.6;
-          font-size: 12px;
+        h3{
+          font-size:14px;
+          margin:20px 0 8px;
+          border-left:4px solid #2457d6;
+          padding-left:9px;
         }
-
-        .good {
-          color: green;
+        table{
+          width:100%;
+          border-collapse:collapse;
+          margin:12px 0 18px;
+          page-break-inside:auto;
         }
-
-        .bad {
-          color: #b91c1c;
+        tr{
+          page-break-inside:avoid;
+          page-break-after:auto;
         }
-
-        @page {
-          size: A4 landscape;
-          margin: 12mm;
+        th,td{
+          border:1px solid #cbd3df;
+          padding:7px 9px;
+          text-align:left;
+          font-size:10px;
+          vertical-align:top;
+        }
+        th{
+          background:#edf2f8!important;
+          color:#263c5c;
+          font-weight:800;
+          -webkit-print-color-adjust:exact;
+          print-color-adjust:exact;
+        }
+        .comment{
+          border:1px solid #cbd8ea;
+          background:#f5f8fd!important;
+          border-radius:7px;
+          padding:12px 14px;
+          line-height:1.85;
+          margin:14px 0;
+          white-space:pre-wrap;
+          -webkit-print-color-adjust:exact;
+          print-color-adjust:exact;
+        }
+        .answer{
+          border-bottom:1px solid #dce2ea;
+          padding:8px 3px;
+          line-height:1.65;
+          font-size:10px;
+          page-break-inside:avoid;
+        }
+        .good{color:#08765f;font-weight:800}
+        .bad{color:#b42336;font-weight:800}
+        .print-foot{
+          border-top:1px solid #cbd3df;
+          margin-top:20px;
+          padding-top:7px;
+          text-align:right;
+          color:#64748b;
+          font-size:9px;
+        }
+        @page{
+          size:A4 landscape;
+          margin:12mm;
+        }
+        body.individual{font-size:11px}
+        body.individual table th{width:22%}
+        body.individual .answer{font-size:10px}
+        @media print{
+          body{
+            print-color-adjust:exact;
+            -webkit-print-color-adjust:exact;
+          }
         }
       </style>
     </head>
 
-    <body>
+    <body class="${title.includes("成績表") ? "individual" : "list"}">
+      <div class="print-head">
+        <div class="print-brand">
+          <strong>ORBIS TEST</strong>
+          ADMINISTRATION / OFFICIAL REPORT
+        </div>
+        <div class="print-date">
+          出力日：${escapeHTML(new Date().toLocaleDateString("ja-JP"))}
+        </div>
+      </div>
 
       <h1>${escapeHTML(title)}</h1>
 
-      <div style="text-align:center;font-weight:bold">
-        ORBIS TEST
-      </div>
-
       ${content}
 
-      <p style="text-align:right;font-size:11px">
-        ORBIS CBT SYSTEM
-      </p>
-
+      <div class="print-foot">
+        ORBIS CBT SYSTEM　｜　株式会社ゲートスクエア
+      </div>
     </body>
     </html>
   `);
@@ -1765,7 +1773,6 @@ function openPrintWindow(title, content) {
   };
 }
 
-
 /* =====================================
    ログアウト
 ===================================== */
@@ -1774,7 +1781,6 @@ async function logout() {
   await db.auth.signOut();
   location.reload();
 }
-
 
 /* =====================================
    初期起動
@@ -1790,7 +1796,6 @@ async function initialize() {
   }
 }
 
-
 db.auth.onAuthStateChange(event => {
   if (event === "SIGNED_OUT") {
     document.getElementById("dashboard")
@@ -1801,7 +1806,6 @@ db.auth.onAuthStateChange(event => {
   }
 });
 
-
 document
   .getElementById("password")
   .addEventListener("keydown", event => {
@@ -1810,10 +1814,8 @@ document
     }
   });
 
-
 initialize();
 
 </script>
-
 </body>
 </html>
