@@ -3,501 +3,2171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>オルビス CBT 試験システム</title>
+<meta name="theme-color" content="#101b35">
+<title>ORBiS CBT | GATE SQUARE</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#17365d;--blue:#2563eb;--bg:#f1f5f9;--border:#dbe2ea}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#1e293b;font-family:"Yu Gothic","Meiryo",sans-serif}
-header{background:var(--navy);color:white;padding:22px 15px;text-align:center}
-header h1{margin:0;font-size:24px}
-header p{margin:7px 0 0}
-main{max-width:1450px;margin:25px auto;padding:12px}
-.card{background:white;border-radius:12px;padding:24px;margin-bottom:18px;box-shadow:0 3px 12px #0000000c}
-.hidden{display:none!important}
-h2{margin-top:0}
-label{display:block;font-weight:bold;margin:15px 0 6px}
-input,textarea{width:100%;border:1px solid var(--border);border-radius:7px;padding:13px;font-size:16px}
-button{border:0;border-radius:7px;padding:13px 17px;background:var(--blue);color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:#475569}
-button.green{background:#0f766e}
-button.red{background:#b91c1c}
-.full{width:100%;margin-top:16px}
-.error{color:#dc2626;font-weight:bold;white-space:pre-wrap}
-.muted{color:#64748b}
-.exam-card{border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0}
-.exam-card h3{margin-top:0}
-.exam-meta{display:flex;flex-wrap:wrap;gap:12px;color:#64748b;font-size:14px}
-.exam-card button{margin-top:12px;width:100%}
-.exam-status{display:inline-block;margin:0 0 10px;padding:5px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:13px;font-weight:bold}
-.exam-status.planned{background:#e0f2fe;color:#075985}
-.exam-card.development-card{border-style:dashed;background:#fbfdff}
-.exam-card.development-card button{background:#64748b}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.timer{position:sticky;top:0;z-index:10;background:#991b1b;color:white;padding:14px;text-align:center;font-size:25px;font-weight:bold}
-.timer.warning{background:#b45309}
-.progress{height:9px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:12px 0}
-.progress-bar{height:100%;width:0;background:#0f766e;transition:width .2s}
-.question-nav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
-.question-nav button{width:52px;height:52px;padding:0;background:#cbd5e1;color:#1e293b;font-size:18px}
-.question-nav button.answered{background:#0f766e;color:white}
-.question-nav button.current{outline:4px solid #2563eb}
-.question-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:22px}
-.passage-panel,.question-panel{min-width:0;border:1px solid var(--border);border-radius:14px;padding:28px;line-height:1.95;overflow-wrap:anywhere}
-.passage-panel{background:#f8fafc;color:#17365d;min-height:480px}
-.question-panel{background:white;min-height:480px}
-.passage-panel h3,.question-panel h3{margin:0 0 24px;font-size:23px}
-.passage-content{white-space:pre-wrap;font-size:18px;line-height:2}
-.question-text{white-space:pre-wrap;font-size:19px;line-height:2;margin-bottom:25px}
-.choice{display:flex;gap:12px;align-items:flex-start;padding:15px;margin:11px 0;border:1px solid var(--border);border-radius:9px;font-weight:normal;cursor:pointer;line-height:1.7}
-.choice input{width:auto;margin-top:5px;flex-shrink:0}
-.choice:has(input:checked){border-color:var(--blue);background:#eff6ff}
-.exam-actions{display:flex;gap:12px;margin-top:22px}
-.exam-actions button{flex:1}
-.notice{background:#eff6ff;border-left:4px solid var(--blue);padding:14px;border-radius:5px;line-height:1.7}
-.result-number{font-size:30px;font-weight:bold;color:var(--navy)}
-#resultComment{line-height:1.9;white-space:normal}
-footer{text-align:center;padding:25px;color:#64748b}
-@media(max-width:800px){.question-layout{grid-template-columns:1fr}.passage-panel,.question-panel{min-height:0;padding:20px}.passage-content{font-size:16px}.question-text{font-size:17px}}
-@media(max-width:600px){.card{padding:17px}header h1{font-size:20px}.exam-actions{flex-direction:column}.question-nav button{width:43px;height:43px}}
-.print-only{display:none}
-@media print{
-@page{size:A4;margin:18mm}
-body{background:#fff!important;color:#111!important}
-header,footer,#loginScreen,#homeScreen,#examScreen,#loadingScreen,#backHomeButton{display:none!important}
-main{max-width:none;margin:0;padding:0}
-#resultScreen{display:block!important;box-shadow:none;border:0;padding:0;margin:0}
-#resultScreen>h2,#resultScreen>p:not(#resultMessage),#resultScreen>button,#resultSummary,#resultComment{display:none!important}
-.print-only{display:block!important}
-.print-sheet{font-family:"Yu Gothic","Meiryo",sans-serif;color:#111}
-.print-company{text-align:center;font-size:17px;font-weight:bold;margin-bottom:8px}
-.print-title{text-align:center;font-size:24px;font-weight:bold;margin:12px 0 24px}
-.print-table{width:100%;border-collapse:collapse;margin:18px 0}
-.print-table th,.print-table td{border:1px solid #555;padding:11px;text-align:left}
-.print-table th{width:30%;background:#f1f5f9!important}
-.print-score{text-align:center;font-size:25px;font-weight:bold;margin:25px 0}
-.print-note{margin-top:35px;font-size:12px;text-align:right}
-.print-comment{margin-top:22px;line-height:1.9;border:1px solid #777;padding:14px}
+:root {
+  --bg:#f3f6fb;
+  --surface:#ffffff;
+  --surface2:#edf2f9;
+  --text:#17243b;
+  --muted:#77849a;
+  --border:#e0e6ef;
+  --primary:#315eea;
+  --primary2:#2448c8;
+  --navy:#101b35;
+  --success:#0c9875;
+  --danger:#df4859;
+  --shadow:0 12px 35px rgba(20,35,70,.07);
+}
+
+body.dark {
+  --bg:#091221;
+  --surface:#111e32;
+  --surface2:#1a2a42;
+  --text:#edf3ff;
+  --muted:#9baac1;
+  --border:#2a3b55;
+  --primary:#6286ff;
+  --primary2:#4569e8;
+  --navy:#080f1c;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans JP","Yu Gothic",sans-serif;
+  transition:background .2s,color .2s;
+}
+
+button,input,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+}
+
+.hidden {
+  display:none!important;
+}
+
+.app-header {
+  background:var(--navy);
+  color:white;
+  min-height:75px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:0 4px 20px #0002;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#557cff,#203fc4);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:19px;
+}
+
+.brand-name {
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.brand-sub {
+  color:#9baecc;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:3px;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.header-btn {
+  background:#ffffff17;
+  color:white;
+  border:1px solid #ffffff25;
+  padding:10px 15px;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.header-btn:hover {
+  background:#ffffff30;
+}
+
+.container {
+  width:min(1250px,94%);
+  margin:35px auto 70px;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:25px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+
+h1,h2,h3,p {
+  margin-top:0;
+}
+
+h2 {
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.muted {
+  color:var(--muted);
+}
+
+.small {
+  font-size:12px;
+}
+
+.primary-btn {
+  background:var(--primary);
+  color:white;
+  padding:14px 21px;
+  border-radius:11px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.primary-btn:hover {
+  background:var(--primary2);
+  transform:translateY(-1px);
+}
+
+.secondary-btn {
+  background:var(--surface2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:700;
+}
+
+.danger-btn {
+  background:var(--danger);
+  color:white;
+  padding:14px;
+  border-radius:11px;
+  font-weight:800;
+}
+
+.full {
+  width:100%;
+}
+
+.error {
+  color:var(--danger);
+  white-space:pre-wrap;
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+input,textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:10px;
+  outline:none;
+}
+
+input:focus,textarea:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #315eea20;
+}
+
+.field {
+  margin:18px 0;
+}
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+/* LOGIN */
+
+.login-wrap {
+  max-width:480px;
+  margin:65px auto;
+}
+
+.login-logo {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.login-logo .big {
+  font-size:35px;
+  font-weight:1000;
+  letter-spacing:4px;
+}
+
+.login-logo p {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.login-card {
+  padding:35px;
+}
+
+.login-card h2 {
+  text-align:center;
+}
+
+.login-description {
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.login-footer {
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:25px;
+}
+
+/* DASHBOARD */
+
+.welcome {
+  background:linear-gradient(120deg,#101b35,#253f79 65%,#315eea);
+  color:white;
+  border:0;
+  padding:35px;
+  overflow:hidden;
+  position:relative;
+}
+
+.welcome:after {
+  content:"ORBiS";
+  position:absolute;
+  right:20px;
+  bottom:-30px;
+  font-size:110px;
+  font-weight:1000;
+  color:#ffffff0c;
+}
+
+.welcome h1 {
+  font-size:27px;
+  margin-bottom:8px;
+}
+
+.welcome p {
+  color:#c1d1ed;
+  font-size:13px;
+}
+
+.welcome-tag {
+  display:inline-block;
+  background:#ffffff20;
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:11px;
+  margin-bottom:18px;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:20px 0;
+}
+
+.stat-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+}
+
+.stat-label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.stat-number {
+  font-size:27px;
+  font-weight:900;
+  margin-top:10px;
+}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.section-heading h2 {
+  margin:0;
+}
+
+.exam-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.exam-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  transition:.2s;
+}
+
+.exam-card:hover {
+  transform:translateY(-3px);
+  border-color:var(--primary);
+  box-shadow:var(--shadow);
+}
+
+.exam-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.exam-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--surface2);
+  font-size:20px;
+}
+
+.status {
+  background:#d9f6ec;
+  color:#087c5b;
+  padding:6px 10px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:900;
+}
+
+body.dark .status {
+  background:#174c40;
+  color:#8df0cf;
+}
+
+.exam-card h3 {
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.exam-description {
+  color:var(--muted);
+  font-size:12px;
+  min-height:36px;
+  line-height:1.7;
+}
+
+.exam-meta {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:11px;
+  margin:17px 0;
+}
+
+.exam-card button {
+  width:100%;
+}
+
+.planned-card {
+  border-style:dashed;
+  opacity:.8;
+}
+
+.planned-status {
+  background:var(--surface2);
+  color:var(--muted);
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+/* NOTICE */
+
+.anti-cheat {
+  background:#fff0f0;
+  border:1px solid #ffd0d0;
+  color:#a52c37;
+  padding:17px;
+  border-radius:13px;
+  font-size:12px;
+  line-height:1.8;
+}
+
+body.dark .anti-cheat {
+  background:#401d2a;
+  border-color:#703346;
+  color:#ffb5c0;
+}
+
+/* EXAM */
+
+.exam-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.timer {
+  background:#142447;
+  color:white;
+  border-radius:13px;
+  padding:13px 20px;
+  font-size:23px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+
+.timer.warning {
+  background:#b52f40;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity:.7; }
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+  margin:20px 0 8px;
+}
+
+.progress-track {
+  height:9px;
+  background:var(--surface2);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#315eea,#10a9a0);
+  transition:.2s;
+}
+
+.question-nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:20px 0;
+}
+
+.question-nav button {
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+  font-weight:800;
+  border:1px solid var(--border);
+}
+
+.question-nav button.answered {
+  background:var(--success);
+  color:white;
+  border-color:var(--success);
+}
+
+.question-nav button.current {
+  outline:3px solid var(--primary);
+  outline-offset:2px;
+}
+
+.question-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  margin-top:20px;
+}
+
+.question-panel {
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:15px;
+  padding:25px;
+  min-width:0;
+}
+
+.passage-panel {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  min-width:0;
+}
+
+.panel-label {
+  color:var(--primary);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:17px;
+}
+
+.passage-content {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:2;
+  font-size:15px;
+}
+
+.question-title {
+  font-size:21px;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+.question-text {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:2;
+  font-size:17px;
+  margin-bottom:20px;
+}
+
+.choice {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  margin:10px 0;
+  cursor:pointer;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.choice:has(input:checked) {
+  border-color:var(--primary);
+  background:var(--surface2);
+}
+
+.choice input {
+  width:18px;
+  margin:3px 0 0;
+  flex-shrink:0;
+  accent-color:var(--primary);
+}
+
+.question-answer {
+  min-height:140px;
+  resize:vertical;
+}
+
+.exam-actions {
+  display:flex;
+  gap:12px;
+  margin-top:22px;
+}
+
+.exam-actions button {
+  flex:1;
+}
+
+/* RESULT */
+
+.result-hero {
+  text-align:center;
+  padding:35px 20px;
+  background:linear-gradient(135deg,#102143,#315eea);
+  color:white;
+  border-radius:16px;
+}
+
+.result-hero h2 {
+  color:#c8d7ff;
+}
+
+.result-score {
+  font-size:56px;
+  font-weight:1000;
+  margin:20px 0;
+}
+
+.result-score small {
+  font-size:18px;
+}
+
+.result-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.result-item {
+  background:var(--surface2);
+  padding:17px;
+  border-radius:12px;
+}
+
+.result-item span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.result-item strong {
+  display:block;
+  font-size:21px;
+  margin-top:8px;
+}
+
+.comment-box {
+  line-height:2;
+  padding:20px;
+  background:var(--surface2);
+  border-radius:13px;
+}
+
+/* PRINT */
+
+.print-only {
+  display:none;
+}
+
+@media print {
+  @page {
+    size:A4;
+    margin:12mm;
+  }
+
+  body {
+    background:white!important;
+    color:#111!important;
+  }
+
+  .app-header,
+  footer,
+  #loginScreen,
+  #homeScreen,
+  #examScreen,
+  #loadingScreen,
+  #backHomeButton,
+  #printButton,
+  #resultScreen > h2,
+  #resultScreen > p,
+  .result-hero,
+  .result-grid,
+  .comment-box,
+  .no-print {
+    display:none!important;
+  }
+
+  .container {
+    width:100%;
+    margin:0;
+  }
+
+  #resultScreen {
+    display:block!important;
+    border:0;
+    box-shadow:none;
+    padding:0;
+    margin:0;
+  }
+
+  .print-only {
+    display:block!important;
+  }
+
+  .print-company {
+    text-align:center;
+    font-size:15px;
+    font-weight:bold;
+  }
+
+  .print-title {
+    text-align:center;
+    font-size:23px;
+    font-weight:bold;
+    margin:20px 0;
+  }
+
+  .print-table {
+    width:100%;
+    border-collapse:collapse;
+  }
+
+  .print-table th,
+  .print-table td {
+    border:1px solid #555;
+    padding:10px;
+    text-align:left;
+    font-size:12px;
+  }
+
+  .print-table th {
+    width:32%;
+    background:#edf1f5!important;
+  }
+
+  .print-big-score {
+    text-align:center;
+    font-size:25px;
+    font-weight:bold;
+    margin:20px;
+  }
+
+  .print-comment {
+    border:1px solid #888;
+    padding:13px;
+    line-height:1.8;
+    font-size:12px;
+    margin-top:20px;
+  }
+
+  .print-footer {
+    text-align:right;
+    margin-top:20px;
+    font-size:11px;
+  }
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+@media(max-width:800px) {
+  .question-layout {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:650px) {
+  .app-header {
+    padding:12px 4%;
+  }
+
+  .brand-name {
+    font-size:15px;
+  }
+
+  .brand-sub {
+    font-size:8px;
+  }
+
+  .header-btn {
+    padding:9px;
+    font-size:11px;
+  }
+
+  .container {
+    margin-top:20px;
+  }
+
+  .card {
+    padding:17px;
+  }
+
+  .welcome {
+    padding:25px;
+  }
+
+  .welcome h1 {
+    font-size:22px;
+  }
+
+  .stats-grid {
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .stat-card {
+    padding:14px;
+  }
+
+  .stat-number {
+    font-size:22px;
+  }
+
+  .exam-grid {
+    grid-template-columns:1fr;
+  }
+
+  .exam-header {
+    align-items:flex-start;
+  }
+
+  .timer {
+    font-size:19px;
+  }
+
+  .question-panel,
+  .passage-panel {
+    padding:17px;
+  }
+
+  .exam-actions {
+    flex-direction:column;
+  }
+
+  .result-grid {
+    grid-template-columns:1fr 1fr;
+  }
 }
 </style>
 </head>
+
 <body>
-<header>
-<h1>オルビス CBT 試験システム</h1>
-<p>ORBiS Computer Based Testing</p>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-icon">O</div>
+    <div>
+      <div class="brand-name">ORBiS CBT</div>
+      <div class="brand-sub">GATE SQUARE EXAMINATION</div>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <button class="header-btn" id="themeButton">☀ / ☾</button>
+    <button class="header-btn hidden" id="logoutButton">ログアウト</button>
+  </div>
 </header>
-<main>
-<section id="loginScreen" class="card">
-<h2>受験者ログイン</h2>
-<p class="muted">登録済みのメールアドレスとパスワードを入力してください。</p>
-<label for="email">メールアドレス</label>
-<input id="email" type="email" autocomplete="username" placeholder="メールアドレス">
-<label for="password">パスワード</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
-<button id="loginButton" class="full">ログイン</button>
-<p id="loginError" class="error"></p>
+
+<main class="container">
+
+<!-- LOGIN -->
+<section id="loginScreen" class="login-wrap">
+  <div class="login-logo">
+    <div class="big">ORBiS CBT</div>
+    <p>ONLINE EXAMINATION SYSTEM</p>
+  </div>
+
+  <div class="card login-card">
+    <h2>受験者ログイン</h2>
+    <p class="login-description">
+      GATE SQUARE オンライン試験システム<br>
+      登録済みのアカウントでログインしてください。
+    </p>
+
+    <div class="field">
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email"
+        autocomplete="username"
+        placeholder="example@email.com">
+    </div>
+
+    <div class="field">
+      <label for="password">パスワード</label>
+      <input id="password" type="password"
+        autocomplete="current-password"
+        placeholder="パスワード">
+    </div>
+
+    <button class="primary-btn full" id="loginButton">
+      ログインする →
+    </button>
+
+    <p id="loginError" class="error"></p>
+  </div>
+
+  <div class="login-footer">
+    GATE SQUARE · ORBiS CBT SYSTEM
+  </div>
 </section>
 
+<!-- HOME -->
 <section id="homeScreen" class="hidden">
-<div class="card">
-<div class="topbar">
-<div><h2>受験者ページ</h2><p id="userEmail" class="muted"></p></div>
-<button id="logoutButton" class="secondary">ログアウト</button>
-</div>
-</div>
- 
-  <div class="notice" style="border:2px solid #b91c1c; padding:16px; margin:16px 0; background:#fff5f5;">
-    <h3 style="color:#b91c1c;">【重要】不正行為に関する厳重注意</h3>
-    <p>
-        本試験では、生成AI（ChatGPT等）、検索エンジン、外部サイト、
-        他人の回答、参考資料などを使用した不正行為を一切禁止します。
+
+  <div class="card welcome">
+    <div class="welcome-tag">STUDENT PORTAL</div>
+    <h1 id="welcomeName">こんにちは！</h1>
+    <p>ORBiS CBTへようこそ。受験する試験を選択してください。</p>
+    <p id="welcomeNumber"></p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">公開中の試験</div>
+      <div class="stat-number" id="examCount">0</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">受験可能な状態</div>
+      <div class="stat-number">ONLINE</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">ログインアカウント</div>
+      <div class="stat-number" style="font-size:13px" id="accountEmail">-</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-heading">
+      <h2>受験可能な試験</h2>
+      <span class="muted small">EXAM LIST</span>
+    </div>
+
+    <div id="examList" class="exam-grid">
+      読み込み中...
+    </div>
+
+    <p id="examError" class="error"></p>
+  </div>
+
+  <div class="card">
+    <div class="section-heading">
+      <h2>受験に関する注意事項</h2>
+    </div>
+
+    <div class="anti-cheat">
+      <strong>不正行為防止に関する重要なお知らせ</strong><br>
+      試験中のAIツール、検索エンジン、外部サイト、
+      他者との相談、その他許可されていない情報源の利用は禁止です。
+      公正な受験にご協力ください。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>システム情報</h2>
+    <p class="muted small">
+      ORBiS CBTは株式会社ゲートスクエアが運営する
+      オンライン試験システムです。
     </p>
-    <p>
-        試験中に第三者から解答を得る行為、問題や解答を外部へ共有する行為、
-        本人以外が受験する行為も禁止します。
-    </p>
-    <p>
-        不正行為が確認された場合、試験結果の無効化や受験資格の停止など、
-        管理者による措置の対象となる場合があります。
-    </p>
-    <p><strong>
-        受験者は自分自身の知識と判断で解答してください。
-        公正な試験運営へのご協力をお願いします。
-    </strong></p>
-</div>
-  
-<div class="card">
-<h2>試験一覧</h2>
-<p>受験可能な試験を選択してください。</p>
-<div id="examList">試験情報を読み込んでいます。</div>
-<p id="examError" class="error"></p>
-</div>
-</section>
-<section id="examScreen" class="hidden">
-<div id="timer" class="timer">残り時間 --:--</div>
-<div class="card">
-<div class="topbar">
-<div><h2 id="activeExamTitle">試験</h2><p id="questionCounter" class="muted"></p></div>
-<button id="questionListButton" class="secondary">問題一覧</button>
-</div>
-<div class="progress"><div id="progressBar" class="progress-bar"></div></div>
-<div id="questionNav" class="question-nav"></div>
-<div id="questionArea"></div>
-<div class="exam-actions">
-<button id="previousButton" class="secondary">前の問題</button>
-<button id="nextButton">次の問題</button>
-</div>
-<button id="submitButton" class="red full">試験を終了して提出する</button>
-<p class="muted">※提出後は回答を変更できません。</p>
-<p id="submitError" class="error"></p>
-</div>
+    <p class="muted small">VERSION 2.0 · GATE SQUARE</p>
+  </div>
+
 </section>
 
+<!-- LOADING -->
 <section id="loadingScreen" class="card hidden">
-<h2>処理中</h2><p id="loadingMessage">処理しています。</p>
+  <h2>処理しています</h2>
+  <p id="loadingMessage" class="muted">しばらくお待ちください。</p>
 </section>
 
-<section id="resultScreen" class="card hidden">
-<h2>受験終了</h2>
-<p>回答の提出が完了しました。<span id="completionStudentName">受験者</span>は成績表を印刷して管理者へ送ってください。</p>
+<!-- EXAM -->
+<section id="examScreen" class="hidden">
 
-<p id="resultMessage" class="result-number"></p>
-<div id="resultSummary" class="notice"></div>
-<div id="resultComment" class="card"></div>
-<div id="printResult" class="print-only print-sheet">
-<div class="print-company">株式会社ゲートスクエア</div>
-<div class="print-title">オルビステスト 成績表</div>
-<table class="print-table"><tbody>
-<tr><th>受験者氏名</th><td id="printStudentName">取得中</td></tr>
-<tr><th>受験番号</th><td id="printStudentNumber">取得中</td></tr>
-<tr><th>試験名</th><td id="printExamTitle">-</td></tr>
-<tr><th>受験日時</th><td id="printExamDate">-</td></tr>
-<tr><th>問題数</th><td id="printQuestionCount">-</td></tr>
-<tr><th>正答数</th><td id="printCorrectCount">-</td></tr>
-<tr><th>得点（100点満点）</th><td id="printScore">-</td></tr>
-<tr><th>参考平均点</th><td id="printAverage">-</td></tr>
-<tr><th>平均点との差</th><td id="printDifference">-</td></tr>
-</tbody></table>
-<div id="printScoreLarge" class="print-score"></div>
-<div id="printComment" class="print-comment"></div>
-<div class="print-note">株式会社ゲートスクエア</div>
-</div>
-<button id="printButton" class="green full">成績表を印刷する</button>
-<button id="backHomeButton" class="secondary full">試験一覧に戻る</button>
+  <div class="card">
+    <div class="exam-header">
+      <div>
+        <div class="muted small">CURRENT EXAMINATION</div>
+        <h2 id="activeExamTitle">試験名</h2>
+        <p class="muted small" id="questionCounter"></p>
+      </div>
+
+      <div id="timer" class="timer">--:--</div>
+    </div>
+
+    <div class="progress-info">
+      <span>回答進捗</span>
+      <span id="progressText">0%</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-heading">
+      <h2>問題ナビゲーション</h2>
+      <span class="muted small">QUESTION NAVIGATION</span>
+    </div>
+
+    <div id="questionNav" class="question-nav"></div>
+
+    <p class="muted small">
+      緑色：回答済み ／ 枠線：現在の問題
+    </p>
+  </div>
+
+  <div class="card">
+    <div id="questionArea"></div>
+
+    <div class="exam-actions">
+      <button id="previousButton" class="secondary-btn">
+        ← 前の問題
+      </button>
+
+      <button id="nextButton" class="primary-btn">
+        次の問題 →
+      </button>
+    </div>
+
+    <button id="submitButton" class="danger-btn full" style="margin-top:22px">
+      試験を終了して提出する
+    </button>
+
+    <p id="submitError" class="error"></p>
+    <p class="muted small">
+      ※提出後は回答を変更できません。
+    </p>
+  </div>
+
 </section>
+
+<!-- RESULT -->
+<section id="resultScreen" class="hidden">
+
+  <div class="card">
+    <div class="result-hero">
+      <h2>EXAMINATION COMPLETED</h2>
+      <div>回答の提出が完了しました。</div>
+      <div class="result-score" id="resultScore">0<small>点</small></div>
+      <div>100点満点</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-item">
+        <span>試験名</span>
+        <strong id="resultExam">-</strong>
+      </div>
+
+      <div class="result-item">
+        <span>正答数</span>
+        <strong id="resultCorrect">-</strong>
+      </div>
+
+      <div class="result-item">
+        <span>問題数</span>
+        <strong id="resultQuestions">-</strong>
+      </div>
+
+      <div class="result-item">
+        <span>参考平均点</span>
+        <strong id="resultAverage">-</strong>
+      </div>
+
+      <div class="result-item">
+        <span>平均点との差</span>
+        <strong id="resultDifference">-</strong>
+      </div>
+
+      <div class="result-item">
+        <span>受験者</span>
+        <strong id="resultStudent">-</strong>
+      </div>
+    </div>
+
+    <h2>試験講評</h2>
+    <div id="resultComment" class="comment-box"></div>
+
+    <div id="printArea" class="print-only">
+      <div class="print-company">株式会社ゲートスクエア</div>
+      <div class="print-title">ORBiS CBT 成績表</div>
+
+      <table class="print-table">
+        <tbody>
+          <tr><th>受験者氏名</th><td id="pName"></td></tr>
+          <tr><th>受験番号</th><td id="pNumber"></td></tr>
+          <tr><th>試験名</th><td id="pExam"></td></tr>
+          <tr><th>受験日時</th><td id="pDate"></td></tr>
+          <tr><th>問題数</th><td id="pTotal"></td></tr>
+          <tr><th>正答数</th><td id="pCorrect"></td></tr>
+          <tr><th>得点</th><td id="pScore"></td></tr>
+          <tr><th>参考平均点</th><td id="pAverage"></td></tr>
+          <tr><th>平均点との差</th><td id="pDifference"></td></tr>
+        </tbody>
+      </table>
+
+      <div class="print-big-score" id="pBigScore"></div>
+      <div class="print-comment" id="pComment"></div>
+      <div class="print-footer">株式会社ゲートスクエア</div>
+    </div>
+
+    <button id="printButton" class="primary-btn full no-print">
+      成績表を印刷する
+    </button>
+
+    <button id="backHomeButton" class="secondary-btn full no-print"
+      style="margin-top:12px">
+      試験一覧へ戻る
+    </button>
+  </div>
+
+</section>
+
 </main>
-<footer>ORBIS CBT SYSTEM</footer>
+
+<footer>
+  ORBiS CBT · GATE SQUARE · ONLINE EXAMINATION SYSTEM
+</footer>
 
 <script>
 "use strict";
 
-const SUPABASE_URL="https://hxrtpftlklgwesvanlpk.supabase.co";
-const SUPABASE_KEY="sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
-const db=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+/* =========================================
+   1. SUPABASE
+========================================= */
 
-let currentUser=null,currentExam=null,currentAttemptId=null;
-let questions=[],answers={},currentQuestionIndex=0;
-let deadline=null,timerId=null,submitting=false;
-let currentMember={full_name:"",member_number:""};
-let resultSnapshot=null;
+const SUPABASE_URL =
+  "https://hxrtpftlklgwesvanlpk.supabase.co";
 
-function storageKey(){return currentUser?"orbis_cbt_attempt_"+currentUser.id:null;}
-function saveLocalState(){
-if(!currentUser||!currentAttemptId||!currentExam)return;
-const state={attemptId:currentAttemptId,examId:currentExam.id,deadline,answers,savedAt:Date.now()};
-try{localStorage.setItem(storageKey(),JSON.stringify(state));}catch(error){console.error("回答保存エラー",error);}
-}
-function clearLocalState(){if(!currentUser)return;try{localStorage.removeItem(storageKey());}catch(error){console.error(error);}}
-function showScreen(id){
-["loginScreen","homeScreen","examScreen","loadingScreen","resultScreen"].forEach(s=>document.getElementById(s).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-}
-function setLoading(message){document.getElementById("loadingMessage").textContent=message;showScreen("loadingScreen");}
-function showLoginError(message){document.getElementById("loginError").textContent=message;}
-function showExamError(message){document.getElementById("examError").textContent=message;}
+const SUPABASE_KEY =
+  "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
-async function login(){
-if(!db){showLoginError("Supabaseライブラリを読み込めません。");return;}
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const button=document.getElementById("loginButton");
-showLoginError("");
-if(!email||!password){showLoginError("メールアドレスとパスワードを入力してください。");return;}
-button.disabled=true;button.textContent="ログイン中...";
-try{
-const{data,error}=await db.auth.signInWithPassword({email,password});
-if(error)throw error;
-currentUser=data.user;
-await loadHome();
-}catch(error){showLoginError("ログインできません："+error.message);}
-finally{button.disabled=false;button.textContent="ログイン";}
-}
+const db = window.supabase
+  ? window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    )
+  : null;
 
-async function logout(){
-if(currentAttemptId&&!submitting){alert("受験中はログアウトできません。試験を提出してください。");return;}
-if(!confirm("ログアウトしますか？"))return;
-const{error}=await db.auth.signOut();
-if(error){alert("ログアウトに失敗しました："+error.message);return;}
-currentUser=null;currentExam=null;currentAttemptId=null;showScreen("loginScreen");
-}
+/* =========================================
+   2. STATE
+========================================= */
 
-async function initialize(){
-if(!db){showLoginError("Supabaseライブラリを読み込めません。");return;}
-try{
-const{data,error}=await db.auth.getSession();
-if(error)throw error;
-if(data.session){currentUser=data.session.user;await loadHome();}
-else showScreen("loginScreen");
-}catch(error){showLoginError("接続エラー："+error.message);}
-}
-
-async function loadHome(){
-showScreen("homeScreen");
-document.getElementById("userEmail").textContent=currentUser.email||"";
-currentMember={full_name:"",member_number:""};
-try{
-const{data:member,error:memberError}=await db.from("members").select("full_name,member_number").eq("id",currentUser.id).maybeSingle();
-if(!memberError&&member)currentMember=member;
-}catch(error){console.warn("受験者情報を取得できませんでした",error);}
-const area=document.getElementById("examList");
-const errorBox=document.getElementById("examError");
-area.textContent="試験情報を読み込んでいます...";
-errorBox.textContent="";
-try{
-const{data:exams,error}=await db.from("exams").select("id,exam_code,title,description,duration_minutes,total_questions").eq("is_active",true).order("exam_code");
-if(error)throw error;
-area.replaceChildren();
-if(!exams||exams.length===0){area.textContent="現在、受験可能な試験はありません。";}
-else{
-exams.forEach(exam=>{
-const card=document.createElement("div");card.className="exam-card";
-const title=document.createElement("h3");title.textContent=exam.title;
-const description=document.createElement("p");description.textContent=exam.description||"";
-const meta=document.createElement("div");meta.className="exam-meta";
-const duration=document.createElement("span");duration.textContent="制限時間："+exam.duration_minutes+"分";
-const count=document.createElement("span");count.textContent="問題数："+exam.total_questions+"問";
-meta.append(duration,count);
-const button=document.createElement("button");button.textContent="この試験を受験する";
-button.addEventListener("click",()=>beginExam(exam));
-card.append(title,description,meta,button);area.appendChild(card);
-});
-}
-const plannedExams=[
-{title:"オルビステスト総合問題４",date:"公開予定：2026年11月19日",status:"公開準備中",planned:true},
-{title:"オルビステスト総合問題５",date:"公開日未定",status:"順次開発中"},
-{title:"オルビステスト総合問題６",date:"公開日未定",status:"順次開発中"},
-{title:"オルビスM3",date:"公開予定：2026年12月2日",status:"公開準備中",planned:true},
-{title:"オルビスM4",date:"公開日未定",status:"順次開発中"},
-{title:"オルビスM5",date:"公開日未定",status:"順次開発中"}
-];
-plannedExams.forEach(exam=>{
-const card=document.createElement("div");card.className="exam-card development-card";
-const title=document.createElement("h3");title.textContent=exam.title;
-const status=document.createElement("span");status.className="exam-status"+(exam.planned?" planned":"");status.textContent=exam.status;
-const date=document.createElement("p");date.className="muted";date.textContent=exam.date;
-const button=document.createElement("button");button.textContent="詳細・公開状況を確認";
-button.addEventListener("click",()=>alert(exam.title+"\n"+exam.status+"\n"+exam.date+"\n現在、この試験は開発中です。"));
-card.append(title,status,date,button);area.appendChild(card);
-});
-await restoreActiveAttempt(exams||[]);
-}catch(error){area.textContent="";errorBox.textContent="試験一覧の取得に失敗しました："+error.message;}
-}
-
-async function restoreActiveAttempt(exams){
-let saved;
-try{const raw=localStorage.getItem(storageKey());if(!raw)return;saved=JSON.parse(raw);}catch(error){clearLocalState();return;}
-if(!saved||!saved.attemptId||!saved.examId||!saved.deadline){clearLocalState();return;}
-const exam=exams.find(item=>item.id===saved.examId);
-if(!exam){clearLocalState();return;}
-setLoading("受験中の試験を復元しています...");
-try{
-currentExam=exam;currentAttemptId=saved.attemptId;deadline=Number(saved.deadline);
-answers=saved.answers||{};currentQuestionIndex=0;submitting=false;
-await loadQuestions(exam.id);
-document.getElementById("activeExamTitle").textContent=exam.title;
-showScreen("examScreen");renderQuestion();startTimer();
-}catch(error){showScreen("homeScreen");showExamError("受験情報の復元に失敗しました："+error.message);}
-}
-
-async function beginExam(exam){
-if(!confirm(exam.title+"を開始します。\n開始後は制限時間が進みます。\nよろしいですか？"))return;
-setLoading("受験資格を確認しています...");
-try{
-const{data,error}=await db.rpc("start_exam",{p_exam_code:exam.exam_code});
-if(error)throw error;
-if(!data)throw new Error("受験開始情報を取得できません。");
-currentExam=exam;currentAttemptId=data;deadline=Date.now()+exam.duration_minutes*60*1000;
-answers={};currentQuestionIndex=0;submitting=false;saveLocalState();
-await loadQuestions(exam.id);
-document.getElementById("activeExamTitle").textContent=exam.title;
-showScreen("examScreen");renderQuestion();startTimer();
-}catch(error){
-currentAttemptId=null;deadline=null;questions=[];answers={};
-await loadHome();showExamError("試験を開始できません："+error.message);
-}
-}
-
-async function loadQuestions(examId){
-const{data,error}=await db.from("questions").select("id,question_number,question_text,passage_text,choices,points").eq("exam_id",examId).order("question_number");
-if(error)throw error;
-if(!data||data.length===0)throw new Error("問題データが登録されていません。");
-questions=data;
-}
-
-function renderQuestion(){
-const q=questions[currentQuestionIndex];if(!q)return;
-const area=document.getElementById("questionArea");area.replaceChildren();
-const layout=document.createElement("div");layout.className="question-layout";
-const passagePanel=document.createElement("section");passagePanel.className="passage-panel";
-const passageHeading=document.createElement("h3");passageHeading.textContent="資料・説明文";
-const passageContent=document.createElement("div");passageContent.className="passage-content";
-passageContent.textContent=q.passage_text&&q.passage_text.trim()?q.passage_text:"この問題に共通の説明文はありません。";
-passagePanel.append(passageHeading,passageContent);
-const questionPanel=document.createElement("section");questionPanel.className="question-panel";
-const heading=document.createElement("h3");heading.textContent="問題 "+q.question_number;
-const questionText=document.createElement("div");questionText.className="question-text";questionText.textContent=q.question_text;
-questionPanel.append(heading,questionText);
-const saved=answers[q.id]??"";
-if(Array.isArray(q.choices)&&q.choices.length>0){
-q.choices.forEach(choice=>{
-const label=document.createElement("label");label.className="choice";
-const input=document.createElement("input");input.type="radio";input.name="currentAnswer";input.value=String(choice);input.checked=String(saved)===String(choice);
-input.addEventListener("change",()=>{answers[q.id]=String(choice);saveLocalState();updateQuestionNav();});
-const span=document.createElement("span");span.textContent=String(choice);
-label.append(input,span);questionPanel.appendChild(label);
-});
-}else{
-const input=document.createElement("textarea");input.placeholder="ここに回答を入力してください。";input.value=saved;
-input.addEventListener("input",()=>{answers[q.id]=input.value;saveLocalState();updateQuestionNav();});
-questionPanel.appendChild(input);
-}
-layout.append(passagePanel,questionPanel);area.appendChild(layout);
-document.getElementById("questionCounter").textContent=(currentQuestionIndex+1)+" / "+questions.length+" 問";
-document.getElementById("progressBar").style.width=((currentQuestionIndex+1)/questions.length*100)+"%";
-updateQuestionNav();
-}
-
-function updateQuestionNav(){
-const nav=document.getElementById("questionNav");nav.replaceChildren();
-questions.forEach((q,index)=>{
-const button=document.createElement("button");button.textContent=q.question_number;
-if(answers[q.id]!==undefined&&String(answers[q.id]).trim()!=="")button.classList.add("answered");
-if(index===currentQuestionIndex)button.classList.add("current");
-button.addEventListener("click",()=>{currentQuestionIndex=index;renderQuestion();});
-nav.appendChild(button);
-});
-}
-function showQuestionList(){document.getElementById("questionNav").scrollIntoView({behavior:"smooth",block:"center"});}
-function moveQuestion(direction){
-const next=currentQuestionIndex+direction;if(next<0||next>=questions.length)return;
-currentQuestionIndex=next;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function startTimer(){
-clearInterval(timerId);updateTimer();
-timerId=setInterval(()=>{updateTimer();if(Date.now()>=deadline){clearInterval(timerId);submitExam(true);}},500);
-}
-function updateTimer(){
-if(!deadline)return;
-const remaining=Math.max(0,deadline-Date.now()),totalSeconds=Math.ceil(remaining/1000);
-const minutes=Math.floor(totalSeconds/60),seconds=totalSeconds%60;
-const timer=document.getElementById("timer");
-timer.textContent="残り時間 "+String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
-timer.classList.toggle("warning",remaining<=5*60*1000);
-}
-
-function confirmSubmit(){
-if(submitting)return;
-const unanswered=questions.filter(q=>answers[q.id]===undefined||String(answers[q.id]).trim()==="").length;
-if(confirm("試験を提出しますか？\n未回答："+unanswered+"問\n提出後は回答を変更できません。"))submitExam(false);
-}
-
-function seededNumber(seed,min,max,salt){
-let h=2166136261;const str=String(seed)+"|"+salt;
-for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
-return Math.floor(min+(h>>>0)/4294967295*(max-min+1));
-}
-function getReferenceStats(examId){return{average:seededNumber(examId,60,80,"average")};}
-function getPerformanceComment(score){
-if(score>=90)return"非常に素晴らしい結果です。これまで積み重ねてきた努力が、今回の得点にしっかり表れています。難しい問題にも粘り強く取り組めたことは大きな成果です。今の理解度に満足せず、間違えた問題や迷った問題も確認し、さらに高い目標に挑戦していきましょう。今後のさらなる成長を期待しています。";
-if(score>=80)return"よく頑張りました。基礎的な理解に加えて、応用的な内容にも対応できているようです。今回正解できた問題は自信につなげ、惜しくも間違えた問題は解き方を振り返ってみましょう。あと一歩の確認を積み重ねることで、次回はさらに安定した結果につながります。引き続き努力を続けてください。";
-if(score>=60)return"今回の試験、お疲れさまでした。理解できている内容がある一方で、もう少し練習を重ねたい分野も見つかったと思います。結果だけで判断せず、間違えた問題を見直し、なぜその答えになるのかを説明できるようにしていきましょう。毎日の小さな積み重ねが大切です。次回の成長を期待しています。";
-if(score>=40)return"最後まで試験に取り組んだことを、まずは次につながる経験として受け止めましょう。今回の結果から、復習すべき内容や理解を深めたい分野が見えてきます。一度にすべてを覚えようとせず、基本事項から一つずつ確認し、短い時間でも繰り返し練習してみてください。焦らず着実に取り組めば、必ず前進できます。次回も諦めずに挑戦しましょう。";
-return"今回の試験は、これからの学習方法を見直す良い機会です。思うような結果でなかったとしても、ここで諦める必要はありません。まずは基本事項を確認し、解けなかった問題を一問ずつ整理していきましょう。分からないところをそのままにせず、少しずつ理解を積み重ねることが大切です。努力を続けることで必ず力は伸びていきます。次回の挑戦を応援しています。";
-}
-
-async function submitExam(automatic){
-if(submitting||!currentAttemptId)return;
-submitting=true;clearInterval(timerId);
-document.getElementById("submitError").textContent="";
-setLoading(automatic?"制限時間終了。回答を自動提出しています...":"回答を提出し、採点しています...");
-try{
-const{data,error}=await db.rpc("submit_exam",{p_attempt_id:currentAttemptId,p_answers:answers});
-if(error)throw error;
-const result=Array.isArray(data)?data[0]:data;
-if(!result||result.correct_count===undefined)throw new Error("採点結果を取得できませんでした。");
-const correctCount=Number(result.correct_count);
-if(!Number.isFinite(correctCount))throw new Error("正答数が正しくありません。");
-resultSnapshot={
-examTitle:currentExam?.title||"オルビステスト",
-questionCount:questions.length,
-correctCount,
-score:Math.round((correctCount/Math.max(questions.length,1))*100),
-reference:getReferenceStats(currentExam?.id||currentExam?.exam_code||"orbis"),
-submittedAt:new Date().toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}),
-fullName:currentMember.full_name||currentUser?.user_metadata?.full_name||"氏名未登録",
-memberNumber:currentMember.member_number||"受験番号未登録"
+let currentUser = null;
+let currentMember = {
+  full_name:"",
+  member_number:""
 };
-clearLocalState();currentAttemptId=null;currentExam=null;deadline=null;questions=[];answers={};submitting=false;
-showScreen("resultScreen");
-document.getElementById("resultMessage").textContent="得点："+resultSnapshot.score+"点／100点";
-renderPrintableResult();renderVisibleResult();
-}catch(error){
-submitting=false;showScreen("examScreen");
-document.getElementById("submitError").textContent="提出エラー："+error.message+"\n回答はこのブラウザに保持されています。通信環境を確認して再提出してください。";
-if(deadline&&Date.now()>=deadline)document.getElementById("timer").textContent="制限時間終了・提出待ち";
-}
+
+let currentExam = null;
+let currentAttemptId = null;
+
+let questions = [];
+let answers = {};
+
+let currentQuestionIndex = 0;
+let deadline = null;
+let timerId = null;
+
+let submitting = false;
+let resultSnapshot = null;
+
+const $ = id => document.getElementById(id);
+
+function storageKey() {
+  return currentUser
+    ? "orbis_cbt_v2_" + currentUser.id
+    : null;
 }
 
-function renderVisibleResult(){
-if(!resultSnapshot)return;
-const r=resultSnapshot,diff=r.score-r.reference.average;
-document.getElementById("resultSummary").textContent=`受験者：${r.fullName}（受験番号：${r.memberNumber}）／得点：${r.score}点／100点／参考平均点：${r.reference.average}点／平均点との差：${diff>=0?"+":""}${diff}点`;
-document.getElementById("resultComment").textContent="講評："+getPerformanceComment(r.score);
-}
-function renderPrintableResult(){
-if(!resultSnapshot)return;
-const r=resultSnapshot,diff=r.score-r.reference.average;
-document.getElementById("printStudentName").textContent=r.fullName;
-document.getElementById("printStudentNumber").textContent=r.memberNumber;
-document.getElementById("printExamTitle").textContent=r.examTitle;
-document.getElementById("printExamDate").textContent=r.submittedAt;
-document.getElementById("printQuestionCount").textContent=r.questionCount+"問";
-document.getElementById("printCorrectCount").textContent=r.correctCount+"問";
-document.getElementById("printScore").textContent=r.score+"点／100点";
-document.getElementById("printAverage").textContent=r.reference.average+"点（参考）";
-document.getElementById("printDifference").textContent=(diff>=0?"+":"")+diff+"点";
-document.getElementById("printScoreLarge").textContent=`${r.score}点／100点（正答数 ${r.correctCount} / ${r.questionCount}問）`;
-document.getElementById("printComment").textContent="講評："+getPerformanceComment(r.score);
-}
-function printResult(){if(!resultSnapshot){alert("印刷する成績データがありません。");return;}renderPrintableResult();window.print();}
+/* =========================================
+   3. THEME
+========================================= */
 
-async function backHome(){
-currentExam=null;currentAttemptId=null;deadline=null;questions=[];answers={};submitting=false;
-clearInterval(timerId);await loadHome();
+function setTheme(theme) {
+  document.body.classList.toggle(
+    "dark",
+    theme === "dark"
+  );
+
+  localStorage.setItem("orbis_theme",theme);
 }
 
-document.getElementById("loginButton").addEventListener("click",login);
-document.getElementById("logoutButton").addEventListener("click",logout);
-document.getElementById("previousButton").addEventListener("click",()=>moveQuestion(-1));
-document.getElementById("nextButton").addEventListener("click",()=>moveQuestion(1));
-document.getElementById("questionListButton").addEventListener("click",showQuestionList);
-document.getElementById("submitButton").addEventListener("click",confirmSubmit);
-document.getElementById("backHomeButton").addEventListener("click",backHome);
-document.getElementById("printButton").addEventListener("click",printResult);
-document.getElementById("password").addEventListener("keydown",event=>{if(event.key==="Enter")login();});
+function initializeTheme() {
+  const saved = localStorage.getItem("orbis_theme");
+  setTheme(saved === "dark" ? "dark" : "light");
+}
+
+$("themeButton").addEventListener("click",()=>{
+  const dark = document.body.classList.contains("dark");
+  setTheme(dark ? "light" : "dark");
+});
+
+initializeTheme();
+
+/* =========================================
+   4. SCREEN
+========================================= */
+
+const screens = [
+  "loginScreen",
+  "homeScreen",
+  "loadingScreen",
+  "examScreen",
+  "resultScreen"
+];
+
+function showScreen(id) {
+  screens.forEach(screen=>{
+    $(screen).classList.add("hidden");
+  });
+
+  $(id).classList.remove("hidden");
+
+  $("logoutButton").classList.toggle(
+    "hidden",
+    id === "loginScreen" || id === "loadingScreen"
+  );
+
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+function setLoading(message) {
+  $("loadingMessage").textContent = message;
+  showScreen("loadingScreen");
+}
+
+/* =========================================
+   5. LOCAL SAVE
+========================================= */
+
+function saveLocalState() {
+  if (!currentUser || !currentAttemptId || !currentExam) {
+    return;
+  }
+
+  const state = {
+    attemptId:currentAttemptId,
+    examId:currentExam.id,
+    deadline,
+    answers
+  };
+
+  try {
+    localStorage.setItem(
+      storageKey(),
+      JSON.stringify(state)
+    );
+  } catch(error) {
+    console.error(error);
+  }
+}
+
+function clearLocalState() {
+  if (!currentUser) return;
+
+  localStorage.removeItem(storageKey());
+}
+
+/* =========================================
+   6. LOGIN
+========================================= */
+
+async function login() {
+  if (!db) {
+    $("loginError").textContent =
+      "Supabaseに接続できません。";
+    return;
+  }
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    $("loginError").textContent =
+      "メールアドレスとパスワードを入力してください。";
+    return;
+  }
+
+  const button = $("loginButton");
+
+  button.disabled = true;
+  button.textContent = "ログイン中...";
+
+  $("loginError").textContent = "";
+
+  try {
+    const {data,error} =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    await loadHome();
+
+  } catch(error) {
+    $("loginError").textContent =
+      "ログインできません：" + error.message;
+    showScreen("loginScreen");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "ログインする →";
+  }
+}
+
+/* =========================================
+   7. LOGOUT
+========================================= */
+
+async function logout() {
+  if (currentAttemptId && !submitting) {
+    alert("受験中はログアウトできません。");
+    return;
+  }
+
+  if (!confirm("ログアウトしますか？")) return;
+
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentExam = null;
+  currentAttemptId = null;
+
+  showScreen("loginScreen");
+}
+
+/* =========================================
+   8. MEMBER
+========================================= */
+
+async function loadMember() {
+  currentMember = {
+    full_name:"",
+    member_number:""
+  };
+
+  const {data,error} = await db
+    .from("members")
+    .select("full_name,member_number")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.warn("会員情報取得:",error.message);
+    return;
+  }
+
+  if (data) currentMember = data;
+}
+
+/* =========================================
+   9. HOME
+========================================= */
+
+async function loadHome() {
+  if (!currentUser) return;
+
+  setLoading("受験者情報を読み込んでいます...");
+
+  try {
+    await loadMember();
+
+    $("welcomeName").textContent =
+      "こんにちは！" +
+      (currentMember.full_name ||
+       currentUser.user_metadata?.full_name ||
+       "受験者") +
+      "さん";
+
+    $("welcomeNumber").textContent =
+      currentMember.member_number
+        ? "受験番号：" + currentMember.member_number
+        : "";
+
+    $("accountEmail").textContent =
+      currentUser.email || "";
+
+    const {data:exams,error} = await db
+      .from("exams")
+      .select(
+        "id,exam_code,title,description,duration_minutes,total_questions"
+      )
+      .eq("is_active",true)
+      .order("exam_code");
+
+    if (error) throw error;
+
+    renderExamList(exams || []);
+
+    await restoreActiveAttempt(exams || []);
+
+    showScreen("homeScreen");
+
+  } catch(error) {
+    showScreen("homeScreen");
+    $("examError").textContent =
+      "試験情報の取得に失敗しました：" + error.message;
+  }
+}
+
+/* =========================================
+   10. EXAM LIST
+========================================= */
+
+function renderExamList(exams) {
+  const area = $("examList");
+  area.replaceChildren();
+
+  $("examCount").textContent = exams.length;
+
+  if (!exams.length) {
+    area.textContent =
+      "現在、公開されている試験はありません。";
+  }
+
+  exams.forEach(exam=>{
+    const card = document.createElement("article");
+    card.className = "exam-card";
+
+    card.innerHTML = `
+      <div class="exam-top">
+        <div class="exam-icon">📘</div>
+        <span class="status">受験可能</span>
+      </div>
+    `;
+
+    const title = document.createElement("h3");
+    title.textContent = exam.title;
+
+    const desc = document.createElement("p");
+    desc.className = "exam-description";
+    desc.textContent = exam.description || "試験の詳細";
+
+    const meta = document.createElement("div");
+    meta.className = "exam-meta";
+
+    const duration = document.createElement("span");
+    duration.textContent =
+      "◷ " + exam.duration_minutes + "分";
+
+    const count = document.createElement("span");
+    count.textContent =
+      "▤ " + exam.total_questions + "問";
+
+    meta.append(duration,count);
+
+    const button = document.createElement("button");
+    button.className = "primary-btn";
+    button.textContent = "試験を開始する →";
+    button.addEventListener("click",()=>beginExam(exam));
+
+    card.append(title,desc,meta,button);
+    area.appendChild(card);
+  });
+
+  const planned = [
+    ["オルビステスト総合問題４","公開予定：2026年11月19日"],
+    ["オルビステスト総合問題５","順次開発中"],
+    ["オルビステスト総合問題６","順次開発中"],
+    ["オルビス M3","公開予定：2026年12月2日"],
+    ["オルビス M4","順次開発中"],
+    ["オルビス M5","順次開発中"]
+  ];
+
+  planned.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "exam-card planned-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item[0];
+
+    const status = document.createElement("span");
+    status.className = "planned-status";
+    status.textContent = item[1];
+
+    const desc = document.createElement("p");
+    desc.className = "exam-description";
+    desc.textContent = "公開準備中の試験です。";
+
+    card.append(title,status,desc);
+    area.appendChild(card);
+  });
+}
+
+/* =========================================
+   11. BEGIN EXAM
+========================================= */
+
+async function beginExam(exam) {
+  if (currentAttemptId) {
+    alert("すでに受験中の試験があります。");
+    return;
+  }
+
+  if (!confirm(
+    exam.title +
+    "\n試験を開始しますか？\n開始すると制限時間が進みます。"
+  )) return;
+
+  setLoading("受験資格を確認しています...");
+
+  try {
+    const {data,error} = await db.rpc(
+      "start_exam",
+      {p_exam_code:exam.exam_code}
+    );
+
+    if (error) throw error;
+
+    const result = Array.isArray(data) ? data[0] : data;
+
+    const attemptId =
+      typeof result === "string"
+        ? result
+        : result?.attempt_id;
+
+    if (!attemptId) {
+      throw new Error("受験IDを取得できませんでした。");
+    }
+
+    currentExam = exam;
+    currentAttemptId = attemptId;
+
+    deadline = result?.expires_at
+      ? new Date(result.expires_at).getTime()
+      : Date.now() + exam.duration_minutes * 60000;
+
+    answers = {};
+    currentQuestionIndex = 0;
+    submitting = false;
+
+    await loadQuestions(exam.id);
+
+    saveLocalState();
+
+    $("activeExamTitle").textContent = exam.title;
+
+    showScreen("examScreen");
+
+    renderQuestion();
+    startTimer();
+
+  } catch(error) {
+    currentExam = null;
+    currentAttemptId = null;
+    deadline = null;
+
+    await loadHome();
+
+    $("examError").textContent =
+      "試験を開始できません：" + error.message;
+  }
+}
+
+/* =========================================
+   12. QUESTIONS
+========================================= */
+
+async function loadQuestions(examId) {
+  const {data,error} = await db
+    .from("questions")
+    .select(
+      "id,question_number,question_text,passage_text,choices,points"
+    )
+    .eq("exam_id",examId)
+    .order("question_number");
+
+  if (error) throw error;
+
+  if (!data || !data.length) {
+    throw new Error("問題が登録されていません。");
+  }
+
+  questions = data;
+}
+
+/* =========================================
+   13. QUESTION DISPLAY
+========================================= */
+
+function renderQuestion() {
+  const q = questions[currentQuestionIndex];
+  if (!q) return;
+
+  const area = $("questionArea");
+  area.replaceChildren();
+
+  const layout = document.createElement("div");
+  layout.className = "question-layout";
+
+  const passage = document.createElement("section");
+  passage.className = "passage-panel";
+
+  const passageLabel = document.createElement("div");
+  passageLabel.className = "panel-label";
+  passageLabel.textContent = "REFERENCE / 資料";
+
+  const passageText = document.createElement("div");
+  passageText.className = "passage-content";
+  passageText.textContent =
+    q.passage_text || "この問題に共通の資料はありません。";
+
+  passage.append(passageLabel,passageText);
+
+  const question = document.createElement("section");
+  question.className = "question-panel";
+
+  const label = document.createElement("div");
+  label.className = "panel-label";
+  label.textContent =
+    "QUESTION " + String(q.question_number).padStart(2,"0");
+
+  const title = document.createElement("div");
+  title.className = "question-title";
+  title.textContent =
+    "第" + q.question_number + "問";
+
+  const text = document.createElement("div");
+  text.className = "question-text";
+  text.textContent = q.question_text;
+
+  question.append(label,title,text);
+
+  const saved = answers[q.id] ?? "";
+
+  if (Array.isArray(q.choices) && q.choices.length) {
+    q.choices.forEach(choice=>{
+      const row = document.createElement("label");
+      row.className = "choice";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "answer";
+      radio.value = String(choice);
+      radio.checked = String(saved) === String(choice);
+
+      radio.addEventListener("change",()=>{
+        answers[q.id] = String(choice);
+        saveLocalState();
+        updateNavigation();
+      });
+
+      const span = document.createElement("span");
+      span.textContent = String(choice);
+
+      row.append(radio,span);
+      question.appendChild(row);
+    });
+
+  } else {
+    const textarea = document.createElement("textarea");
+    textarea.className = "question-answer";
+    textarea.placeholder = "回答を入力してください";
+    textarea.value = saved;
+
+    textarea.addEventListener("input",()=>{
+      answers[q.id] = textarea.value;
+      saveLocalState();
+      updateNavigation();
+    });
+
+    question.appendChild(textarea);
+  }
+
+  layout.append(passage,question);
+  area.appendChild(layout);
+
+  $("questionCounter").textContent =
+    "問題 " + (currentQuestionIndex + 1) +
+    " / " + questions.length;
+
+  const answered = questions.filter(q=>
+    answers[q.id] !== undefined &&
+    String(answers[q.id]).trim() !== ""
+  ).length;
+
+  const progress =
+    Math.round(answered / questions.length * 100);
+
+  $("progressBar").style.width = progress + "%";
+  $("progressText").textContent =
+    progress + "% 回答済み";
+
+  updateNavigation();
+}
+
+/* =========================================
+   14. NAVIGATION
+========================================= */
+
+function updateNavigation() {
+  const nav = $("questionNav");
+  nav.replaceChildren();
+
+  questions.forEach((q,index)=>{
+    const button = document.createElement("button");
+    button.textContent = q.question_number;
+
+    if (
+      answers[q.id] !== undefined &&
+      String(answers[q.id]).trim() !== ""
+    ) {
+      button.classList.add("answered");
+    }
+
+    if (index === currentQuestionIndex) {
+      button.classList.add("current");
+    }
+
+    button.addEventListener("click",()=>{
+      currentQuestionIndex = index;
+      renderQuestion();
+    });
+
+    nav.appendChild(button);
+  });
+
+  $("previousButton").disabled =
+    currentQuestionIndex === 0;
+
+  $("nextButton").disabled =
+    currentQuestionIndex === questions.length - 1;
+}
+
+function moveQuestion(direction) {
+  const next = currentQuestionIndex + direction;
+
+  if (next < 0 || next >= questions.length) return;
+
+  currentQuestionIndex = next;
+  renderQuestion();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================================
+   15. TIMER
+========================================= */
+
+function startTimer() {
+  clearInterval(timerId);
+  updateTimer();
+
+  timerId = setInterval(()=>{
+    updateTimer();
+
+    if (deadline && Date.now() >= deadline) {
+      clearInterval(timerId);
+      submitExam(true);
+    }
+  },500);
+}
+
+function updateTimer() {
+  if (!deadline) return;
+
+  const remaining = Math.max(0,deadline-Date.now());
+
+  const total = Math.ceil(remaining/1000);
+  const minutes = Math.floor(total/60);
+  const seconds = total%60;
+
+  $("timer").textContent =
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+
+  $("timer").classList.toggle(
+    "warning",
+    remaining <= 300000
+  );
+}
+
+/* =========================================
+   16. RESTORE EXAM
+========================================= */
+
+async function restoreActiveAttempt(exams) {
+  let saved;
+
+  try {
+    const raw = localStorage.getItem(storageKey());
+    if (!raw) return;
+
+    saved = JSON.parse(raw);
+
+  } catch(error) {
+    clearLocalState();
+    return;
+  }
+
+  if (!saved?.attemptId || !saved?.examId || !saved?.deadline) {
+    clearLocalState();
+    return;
+  }
+
+  const exam = exams.find(x=>x.id === saved.examId);
+
+  if (!exam) {
+    clearLocalState();
+    return;
+  }
+
+  if (Date.now() >= Number(saved.deadline)) {
+    clearLocalState();
+    return;
+  }
+
+  setLoading("受験中の試験を復元しています...");
+
+  try {
+    currentExam = exam;
+    currentAttemptId = saved.attemptId;
+    deadline = Number(saved.deadline);
+    answers = saved.answers || {};
+    currentQuestionIndex = 0;
+
+    await loadQuestions(exam.id);
+
+    $("activeExamTitle").textContent = exam.title;
+
+    showScreen("examScreen");
+    renderQuestion();
+    startTimer();
+
+  } catch(error) {
+    console.error(error);
+    showScreen("homeScreen");
+    $("examError").textContent =
+      "試験の復元に失敗しました：" + error.message;
+  }
+}
+
+/* =========================================
+   17. SUBMIT CONFIRM
+========================================= */
+
+function confirmSubmit() {
+  if (submitting) return;
+
+  const unanswered = questions.filter(q=>
+    answers[q.id] === undefined ||
+    String(answers[q.id]).trim() === ""
+  ).length;
+
+  const message =
+    "試験を提出しますか？\n" +
+    "未回答：" + unanswered + "問\n" +
+    "提出後は回答を変更できません。";
+
+  if (confirm(message)) {
+    submitExam(false);
+  }
+}
+
+/* =========================================
+   18. REFERENCE STATS
+========================================= */
+
+function seededNumber(seed,min,max,salt) {
+  let h = 2166136261;
+  const value = String(seed) + salt;
+
+  for (let i=0;i<value.length;i++) {
+    h ^= value.charCodeAt(i);
+    h = Math.imul(h,16777619);
+  }
+
+  return Math.floor(
+    min + ((h>>>0)/4294967295)*(max-min+1)
+  );
+}
+
+function getReferenceStats(examId) {
+  return {
+    average:seededNumber(examId,60,80,"average")
+  };
+}
+
+function getComment(score) {
+  if (score >= 90)
+    return "非常に素晴らしい結果です。これまで積み重ねてきた努力が、今回の得点に表れています。間違えた問題や迷った問題も確認し、さらに高い目標に挑戦していきましょう。";
+
+  if (score >= 80)
+    return "よく頑張りました。基礎的な理解に加えて、応用的な内容にも対応できています。惜しくも間違えた問題を復習すると、さらに安定した結果につながります。";
+
+  if (score >= 60)
+    return "今回の試験、お疲れさまでした。理解できている内容と、もう少し練習を重ねたい内容が見つかったと思います。間違えた問題を見直していきましょう。";
+
+  if (score >= 40)
+    return "最後まで試験に取り組んだことを、次につながる経験として受け止めましょう。基本事項から一つずつ確認し、繰り返し練習してみてください。";
+
+  return "今回の試験は、学習方法を見直す良い機会です。思うような結果でなくても、諦める必要はありません。基本事項を確認し、解けなかった問題を一問ずつ整理していきましょう。";
+}
+
+/* =========================================
+   19. SUBMIT EXAM
+========================================= */
+
+async function submitExam(automatic) {
+  if (submitting || !currentAttemptId) return;
+
+  submitting = true;
+  clearInterval(timerId);
+
+  setLoading(
+    automatic
+      ? "制限時間終了。自動提出しています..."
+      : "回答を提出し、採点しています..."
+  );
+
+  try {
+    const {data,error} = await db.rpc(
+      "submit_exam",
+      {
+        p_attempt_id:currentAttemptId,
+        p_answers:answers
+      }
+    );
+
+    if (error) throw error;
+
+    const result = Array.isArray(data) ? data[0] : data;
+
+    if (result?.correct_count === undefined) {
+      throw new Error("採点結果を取得できませんでした。");
+    }
+
+    const correct = Number(result.correct_count);
+
+    if (!Number.isFinite(correct)) {
+      throw new Error("正答数が不正です。");
+    }
+
+    const count = questions.length;
+
+    const score = Math.round(
+      correct / Math.max(count,1) * 100
+    );
+
+    const reference = getReferenceStats(currentExam.id);
+
+    resultSnapshot = {
+      examTitle:currentExam.title,
+      fullName:
+        currentMember.full_name ||
+        currentUser.user_metadata?.full_name ||
+        "氏名未登録",
+      memberNumber:
+        currentMember.member_number ||
+        "受験番号未登録",
+      correct,
+      count,
+      score,
+      average:reference.average,
+      date:new Date().toLocaleString(
+        "ja-JP",
+        {timeZone:"Asia/Tokyo"}
+      ),
+      comment:getComment(score)
+    };
+
+    clearLocalState();
+
+    currentAttemptId = null;
+    currentExam = null;
+    deadline = null;
+    questions = [];
+    answers = {};
+    submitting = false;
+
+    renderResult();
+    showScreen("resultScreen");
+
+  } catch(error) {
+    submitting = false;
+
+    showScreen("examScreen");
+
+    $("submitError").textContent =
+      "提出エラー：" + error.message +
+      "\n回答はこのブラウザに保持されています。再提出してください。";
+  }
+}
+
+/* =========================================
+   20. RESULT
+========================================= */
+
+function renderResult() {
+  const r = resultSnapshot;
+  if (!r) return;
+
+  const difference = r.score-r.average;
+
+  $("resultScore").innerHTML =
+    r.score + "<small>点</small>";
+
+  $("resultExam").textContent = r.examTitle;
+  $("resultCorrect").textContent = r.correct + "問";
+  $("resultQuestions").textContent = r.count + "問";
+  $("resultAverage").textContent = r.average + "点（参考）";
+
+  $("resultDifference").textContent =
+    (difference >= 0 ? "+" : "") +
+    difference + "点";
+
+  $("resultStudent").textContent = r.fullName;
+
+  $("resultComment").textContent = r.comment;
+
+  $("pName").textContent = r.fullName;
+  $("pNumber").textContent = r.memberNumber;
+  $("pExam").textContent = r.examTitle;
+  $("pDate").textContent = r.date;
+  $("pTotal").textContent = r.count + "問";
+  $("pCorrect").textContent = r.correct + "問";
+  $("pScore").textContent = r.score + "点／100点";
+  $("pAverage").textContent = r.average + "点（参考）";
+  $("pDifference").textContent =
+    (difference >= 0 ? "+" : "") + difference + "点";
+
+  $("pBigScore").textContent =
+    r.score + "点／100点";
+
+  $("pComment").textContent =
+    "講評：" + r.comment;
+}
+
+/* =========================================
+   21. PRINT
+========================================= */
+
+function printResult() {
+  if (!resultSnapshot) {
+    alert("成績情報がありません。");
+    return;
+  }
+
+  window.print();
+}
+
+/* =========================================
+   22. BACK HOME
+========================================= */
+
+async function backHome() {
+  currentExam = null;
+  currentAttemptId = null;
+  questions = [];
+  answers = {};
+  deadline = null;
+  submitting = false;
+
+  clearInterval(timerId);
+
+  await loadHome();
+}
+
+/* =========================================
+   23. INITIALIZE
+========================================= */
+
+async function initialize() {
+  if (!db) {
+    $("loginError").textContent =
+      "Supabaseライブラリを読み込めません。";
+    return;
+  }
+
+  try {
+    const {data,error} = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.session.user;
+      await loadHome();
+    } else {
+      showScreen("loginScreen");
+    }
+
+  } catch(error) {
+    showScreen("loginScreen");
+    $("loginError").textContent =
+      "接続エラー：" + error.message;
+  }
+}
+
+/* =========================================
+   24. EVENTS
+========================================= */
+
+$("loginButton").addEventListener("click",login);
+
+$("logoutButton").addEventListener("click",logout);
+
+$("previousButton").addEventListener(
+  "click",()=>moveQuestion(-1)
+);
+
+$("nextButton").addEventListener(
+  "click",()=>moveQuestion(1)
+);
+
+$("submitButton").addEventListener(
+  "click",confirmSubmit
+);
+
+$("backHomeButton").addEventListener(
+  "click",backHome
+);
+
+$("printButton").addEventListener(
+  "click",printResult
+);
+
+$("password").addEventListener(
+  "keydown",event=>{
+    if (event.key === "Enter") login();
+  }
+);
+
 initialize();
+
 </script>
 </body>
 </html>
