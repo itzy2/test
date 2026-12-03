@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,25 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101b35">
 <title>ORBiS CBT | GATE SQUARE</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
   --bg:#f3f6fb;
-  --surface:#ffffff;
+  --surface:#fff;
   --surface2:#edf2f9;
   --text:#17243b;
   --muted:#77849a;
   --border:#e0e6ef;
   --primary:#315eea;
-  --primary2:#2448c8;
-  --navy:#101b35;
-  --success:#0c9875;
   --danger:#df4859;
-  --shadow:0 12px 35px rgba(20,35,70,.07);
 }
-
 body.dark {
   --bg:#091221;
   --surface:#111e32;
@@ -31,851 +26,265 @@ body.dark {
   --text:#edf3ff;
   --muted:#9baac1;
   --border:#2a3b55;
-  --primary:#6286ff;
-  --primary2:#4569e8;
-  --navy:#080f1c;
-  --shadow:0 12px 35px rgba(0,0,0,.2);
 }
-
-* {
-  box-sizing:border-box;
-}
-
+* { box-sizing:border-box; }
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,"Noto Sans JP","Yu Gothic",sans-serif;
-  transition:background .2s,color .2s;
 }
-
-button,input,textarea {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-  border:0;
-}
-
-.hidden {
-  display:none!important;
-}
+button,input,textarea { font:inherit; }
+button { cursor:pointer; border:0; }
+.hidden { display:none!important; }
 
 .app-header {
-  background:var(--navy);
+  background:#101b35;
   color:white;
   min-height:75px;
   padding:0 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:15px;
   position:sticky;
   top:0;
   z-index:30;
-  box-shadow:0 4px 20px #0002;
 }
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
+.brand { display:flex;align-items:center;gap:13px; }
 .brand-icon {
-  width:43px;
-  height:43px;
-  border-radius:12px;
+  width:43px;height:43px;border-radius:12px;
   background:linear-gradient(135deg,#557cff,#203fc4);
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size:19px;
+  display:grid;place-items:center;font-weight:900;font-size:19px;
 }
-
-.brand-name {
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.brand-sub {
-  color:#9baecc;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:3px;
-}
-
-.header-actions {
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
+.brand-name { font-size:19px;font-weight:900;letter-spacing:2px; }
+.brand-sub { color:#9baecc;font-size:10px;letter-spacing:2px;margin-top:3px; }
+.header-actions { display:flex;gap:9px; }
 .header-btn {
-  background:#ffffff17;
-  color:white;
-  border:1px solid #ffffff25;
-  padding:10px 15px;
-  border-radius:10px;
-  font-size:13px;
+  background:#ffffff17;color:white;border:1px solid #ffffff25;
+  padding:10px 15px;border-radius:10px;font-size:13px;
 }
-
-.header-btn:hover {
-  background:#ffffff30;
-}
-
-.container {
-  width:min(1250px,94%);
-  margin:35px auto 70px;
-}
-
+.container { width:min(1250px,94%);margin:35px auto 70px; }
 .card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:25px;
-  box-shadow:var(--shadow);
-  margin-bottom:20px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:19px;padding:25px;margin-bottom:20px;
+  box-shadow:0 12px 35px rgba(20,35,70,.07);
 }
-
-h1,h2,h3,p {
-  margin-top:0;
-}
-
-h2 {
-  font-size:21px;
-  margin-bottom:12px;
-}
-
-.muted {
-  color:var(--muted);
-}
-
-.small {
-  font-size:12px;
-}
-
+h1,h2,h3,p { margin-top:0; }
+h2 { font-size:21px;margin-bottom:12px; }
+.muted { color:var(--muted); }
+.small { font-size:12px; }
 .primary-btn {
-  background:var(--primary);
-  color:white;
-  padding:14px 21px;
-  border-radius:11px;
-  font-weight:800;
-  transition:.2s;
+  background:var(--primary);color:white;padding:14px 21px;
+  border-radius:11px;font-weight:800;
 }
-
-.primary-btn:hover {
-  background:var(--primary2);
-  transform:translateY(-1px);
-}
-
 .secondary-btn {
-  background:var(--surface2);
-  color:var(--text);
-  border:1px solid var(--border);
-  padding:12px 17px;
-  border-radius:10px;
-  font-weight:700;
+  background:var(--surface2);color:var(--text);
+  border:1px solid var(--border);padding:12px 17px;
+  border-radius:10px;font-weight:700;
 }
-
 .danger-btn {
-  background:var(--danger);
-  color:white;
-  padding:14px;
-  border-radius:11px;
-  font-weight:800;
+  background:var(--danger);color:white;padding:14px;
+  border-radius:11px;font-weight:800;
 }
-
-.full {
-  width:100%;
-}
-
-.error {
-  color:var(--danger);
-  white-space:pre-wrap;
-  font-size:13px;
-  font-weight:700;
-  margin-top:12px;
-}
-
+.full { width:100%; }
+.error { color:var(--danger);white-space:pre-wrap;font-size:13px;font-weight:700;margin-top:12px; }
 input,textarea {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--text);
-  border-radius:10px;
-  outline:none;
+  width:100%;padding:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);border-radius:10px;
 }
+.field { margin:18px 0; }
+.field label { display:block;font-size:13px;font-weight:800;margin-bottom:8px; }
 
-input:focus,textarea:focus {
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px #315eea20;
-}
-
-.field {
-  margin:18px 0;
-}
-
-.field label {
-  display:block;
-  font-size:13px;
-  font-weight:800;
-  margin-bottom:8px;
-}
-
-/* LOGIN */
-
-.login-wrap {
-  max-width:480px;
-  margin:65px auto;
-}
-
-.login-logo {
-  text-align:center;
-  margin-bottom:30px;
-}
-
-.login-logo .big {
-  font-size:35px;
-  font-weight:1000;
-  letter-spacing:4px;
-}
-
-.login-logo p {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:3px;
-}
-
-.login-card {
-  padding:35px;
-}
-
-.login-card h2 {
-  text-align:center;
-}
-
-.login-description {
-  text-align:center;
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.8;
-}
-
-.login-footer {
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
-  margin-top:25px;
-}
-
-/* DASHBOARD */
+.login-wrap { max-width:480px;margin:65px auto; }
+.login-logo { text-align:center;margin-bottom:30px; }
+.login-logo .big { font-size:35px;font-weight:1000;letter-spacing:4px; }
+.login-logo p,.login-footer { color:var(--muted);font-size:11px;text-align:center; }
+.login-card { padding:35px; }
+.login-card h2 { text-align:center; }
+.login-description { text-align:center;font-size:13px;color:var(--muted);line-height:1.8; }
 
 .welcome {
   background:linear-gradient(120deg,#101b35,#253f79 65%,#315eea);
-  color:white;
-  border:0;
-  padding:35px;
-  overflow:hidden;
-  position:relative;
+  color:white;border:0;padding:35px;
 }
-
-.welcome:after {
-  content:"ORBiS";
-  position:absolute;
-  right:20px;
-  bottom:-30px;
-  font-size:110px;
-  font-weight:1000;
-  color:#ffffff0c;
-}
-
-.welcome h1 {
-  font-size:27px;
-  margin-bottom:8px;
-}
-
-.welcome p {
-  color:#c1d1ed;
-  font-size:13px;
-}
-
+.welcome h1 { font-size:27px;margin-bottom:8px; }
+.welcome p { color:#c1d1ed;font-size:13px; }
 .welcome-tag {
-  display:inline-block;
-  background:#ffffff20;
-  padding:7px 12px;
-  border-radius:30px;
-  font-size:11px;
-  margin-bottom:18px;
+  display:inline-block;background:#ffffff20;padding:7px 12px;
+  border-radius:30px;font-size:11px;margin-bottom:18px;
 }
-
-.stats-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin:20px 0;
-}
-
-.stat-card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px;
-}
-
-.stat-label {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.stat-number {
-  font-size:27px;
-  font-weight:900;
-  margin-top:10px;
-}
-
-.section-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:18px;
-}
-
-.section-heading h2 {
-  margin:0;
-}
-
-.exam-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-
+.stats-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0; }
+.stat-card { background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px; }
+.stat-label { font-size:12px;color:var(--muted); }
+.stat-number { font-size:27px;font-weight:900;margin-top:10px; }
+.section-heading { display:flex;align-items:center;justify-content:space-between;margin-bottom:18px; }
+.exam-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px; }
 .exam-card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  transition:.2s;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:22px;
 }
-
-.exam-card:hover {
-  transform:translateY(-3px);
-  border-color:var(--primary);
-  box-shadow:var(--shadow);
-}
-
-.exam-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:17px;
-}
-
-.exam-icon {
-  width:43px;
-  height:43px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:var(--surface2);
-  font-size:20px;
-}
-
-.status {
-  background:#d9f6ec;
-  color:#087c5b;
-  padding:6px 10px;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:900;
-}
-
-body.dark .status {
-  background:#174c40;
-  color:#8df0cf;
-}
-
-.exam-card h3 {
-  font-size:17px;
-  margin-bottom:9px;
-}
-
-.exam-description {
-  color:var(--muted);
-  font-size:12px;
-  min-height:36px;
-  line-height:1.7;
-}
-
-.exam-meta {
-  display:flex;
-  gap:15px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:11px;
-  margin:17px 0;
-}
-
-.exam-card button {
-  width:100%;
-}
-
-.planned-card {
-  border-style:dashed;
-  opacity:.8;
-}
-
-.planned-status {
-  background:var(--surface2);
-  color:var(--muted);
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:10px;
-}
-
-/* NOTICE */
+.exam-card h3 { font-size:17px;margin-bottom:9px; }
+.exam-description { color:var(--muted);font-size:12px;min-height:36px;line-height:1.7; }
+.exam-meta { display:flex;gap:15px;color:var(--muted);font-size:11px;margin:17px 0; }
+.exam-card button { width:100%; }
+.planned-card { border-style:dashed;opacity:.8; }
+.planned-status { color:var(--muted);font-size:10px; }
+.status { background:#d9f6ec;color:#087c5b;padding:6px 10px;border-radius:30px;font-size:10px; }
 
 .anti-cheat {
-  background:#fff0f0;
-  border:1px solid #ffd0d0;
-  color:#a52c37;
-  padding:17px;
-  border-radius:13px;
-  font-size:12px;
-  line-height:1.8;
+  background:#fff0f0;border:1px solid #ffd0d0;color:#a52c37;
+  padding:17px;border-radius:13px;font-size:12px;line-height:1.8;
 }
-
-body.dark .anti-cheat {
-  background:#401d2a;
-  border-color:#703346;
-  color:#ffb5c0;
-}
-
-/* EXAM */
-
-.exam-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-
+.exam-header { display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap; }
 .timer {
-  background:#142447;
-  color:white;
-  border-radius:13px;
-  padding:13px 20px;
-  font-size:23px;
-  font-weight:900;
-  font-variant-numeric:tabular-nums;
+  background:#142447;color:white;border-radius:13px;padding:13px 20px;
+  font-size:23px;font-weight:900;font-variant-numeric:tabular-nums;
 }
-
-.timer.warning {
-  background:#b52f40;
-  animation:pulse 1s infinite;
-}
-
-@keyframes pulse {
-  50% { opacity:.7; }
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:12px;
-  margin:20px 0 8px;
-}
-
-.progress-track {
-  height:9px;
-  background:var(--surface2);
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#315eea,#10a9a0);
-  transition:.2s;
-}
-
-.question-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:20px 0;
-}
-
+.timer.warning { background:#b52f40; }
+.progress-info { display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:20px 0 8px; }
+.progress-track { height:9px;background:var(--surface2);border-radius:20px;overflow:hidden; }
+.progress-fill { height:100%;width:0;background:linear-gradient(90deg,#315eea,#10a9a0); }
+.question-nav { display:flex;flex-wrap:wrap;gap:8px;margin:20px 0; }
 .question-nav button {
-  width:42px;
-  height:42px;
-  border-radius:10px;
-  background:var(--surface2);
-  color:var(--text);
-  font-weight:800;
-  border:1px solid var(--border);
+  width:42px;height:42px;border-radius:10px;
+  background:var(--surface2);color:var(--text);
+  font-weight:800;border:1px solid var(--border);
 }
-
-.question-nav button.answered {
-  background:var(--success);
-  color:white;
-  border-color:var(--success);
+.question-nav button.answered { background:#0c9875;color:white; }
+.question-nav button.current { outline:3px solid var(--primary); }
+.question-layout { display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:20px; }
+.question-panel,.passage-panel {
+  border:1px solid var(--border);border-radius:15px;padding:25px;min-width:0;
 }
-
-.question-nav button.current {
-  outline:3px solid var(--primary);
-  outline-offset:2px;
-}
-
-.question-layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
-  margin-top:20px;
-}
-
-.question-panel {
-  border:1px solid var(--border);
-  background:var(--surface);
-  border-radius:15px;
-  padding:25px;
-  min-width:0;
-}
-
-.passage-panel {
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:25px;
-  min-width:0;
-}
-
-.panel-label {
-  color:var(--primary);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-  margin-bottom:17px;
-}
-
-.passage-content {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:2;
-  font-size:15px;
-}
-
-.question-title {
-  font-size:21px;
-  font-weight:900;
-  margin-bottom:18px;
-}
-
-.question-text {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:2;
-  font-size:17px;
-  margin-bottom:20px;
-}
-
+.passage-panel { background:var(--surface2); }
+.panel-label { color:var(--primary);font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:17px; }
+.passage-content,.question-text { white-space:pre-wrap;overflow-wrap:anywhere;line-height:2; }
+.question-title { font-size:21px;font-weight:900;margin-bottom:18px; }
+.question-text { font-size:17px;margin-bottom:20px; }
 .choice {
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  padding:15px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  margin:10px 0;
-  cursor:pointer;
-  line-height:1.7;
-  font-size:14px;
+  display:flex;align-items:flex-start;gap:12px;padding:15px;
+  border:1px solid var(--border);border-radius:11px;margin:10px 0;
+  cursor:pointer;line-height:1.7;font-size:14px;
 }
-
-.choice:has(input:checked) {
-  border-color:var(--primary);
-  background:var(--surface2);
-}
-
-.choice input {
-  width:18px;
-  margin:3px 0 0;
-  flex-shrink:0;
-  accent-color:var(--primary);
-}
-
-.question-answer {
-  min-height:140px;
-  resize:vertical;
-}
-
-.exam-actions {
-  display:flex;
-  gap:12px;
-  margin-top:22px;
-}
-
-.exam-actions button {
-  flex:1;
-}
-
-/* RESULT */
+.choice input { width:18px;margin:3px 0 0;flex-shrink:0; }
+.choice:has(input:checked) { border-color:var(--primary);background:var(--surface2); }
+.question-answer { min-height:140px;resize:vertical; }
+.exam-actions { display:flex;gap:12px;margin-top:22px; }
+.exam-actions button { flex:1; }
 
 .result-hero {
-  text-align:center;
-  padding:35px 20px;
+  text-align:center;padding:35px 20px;
   background:linear-gradient(135deg,#102143,#315eea);
-  color:white;
-  border-radius:16px;
+  color:white;border-radius:16px;
 }
+.result-hero h2 { color:#c8d7ff; }
+.result-score { font-size:56px;font-weight:1000;margin:20px 0; }
+.result-score small { font-size:18px; }
+.result-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0; }
+.result-item { background:var(--surface2);padding:17px;border-radius:12px; }
+.result-item span { color:var(--muted);font-size:11px; }
+.result-item strong { display:block;font-size:21px;margin-top:8px; }
+.comment-box { line-height:2;padding:20px;background:var(--surface2);border-radius:13px; }
 
-.result-hero h2 {
-  color:#c8d7ff;
-}
-
-.result-score {
-  font-size:56px;
-  font-weight:1000;
-  margin:20px 0;
-}
-
-.result-score small {
-  font-size:18px;
-}
-
-.result-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin:20px 0;
-}
-
-.result-item {
-  background:var(--surface2);
-  padding:17px;
-  border-radius:12px;
-}
-
-.result-item span {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.result-item strong {
-  display:block;
-  font-size:21px;
-  margin-top:8px;
-}
-
-.comment-box {
-  line-height:2;
-  padding:20px;
-  background:var(--surface2);
-  border-radius:13px;
-}
-
-/* PRINT */
-
-.print-only {
-  display:none;
-}
-
+.print-only { display:none; }
 @media print {
-  @page {
-    size:A4;
-    margin:12mm;
-  }
-
-  body {
-    background:white!important;
-    color:#111!important;
-  }
-
-  .app-header,
-  footer,
-  #loginScreen,
-  #homeScreen,
-  #examScreen,
-  #loadingScreen,
-  #backHomeButton,
-  #printButton,
-  #resultScreen > h2,
-  #resultScreen > p,
-  .result-hero,
-  .result-grid,
-  .comment-box,
-  .no-print {
-    display:none!important;
-  }
-
-  .container {
-    width:100%;
-    margin:0;
-  }
-
-  #resultScreen {
-    display:block!important;
-    border:0;
-    box-shadow:none;
-    padding:0;
-    margin:0;
-  }
-
-  .print-only {
-    display:block!important;
-  }
-
-  .print-company {
-    text-align:center;
-    font-size:15px;
-    font-weight:bold;
-  }
-
-  .print-title {
-    text-align:center;
-    font-size:23px;
-    font-weight:bold;
-    margin:20px 0;
-  }
-
-  .print-table {
-    width:100%;
-    border-collapse:collapse;
-  }
-
-  .print-table th,
-  .print-table td {
-    border:1px solid #555;
-    padding:10px;
-    text-align:left;
-    font-size:12px;
-  }
-
-  .print-table th {
-    width:32%;
-    background:#edf1f5!important;
-  }
-
-  .print-big-score {
-    text-align:center;
-    font-size:25px;
-    font-weight:bold;
-    margin:20px;
-  }
-
-  .print-comment {
-    border:1px solid #888;
-    padding:13px;
-    line-height:1.8;
-    font-size:12px;
-    margin-top:20px;
-  }
-
-  .print-footer {
-    text-align:right;
-    margin-top:20px;
-    font-size:11px;
-  }
+  @page { size:A4;margin:12mm; }
+  body { background:white!important;color:#111!important; }
+  .app-header,footer,#loginScreen,#homeScreen,#examScreen,#loadingScreen,
+  #backHomeButton,#printButton,#resultScreen > h2,#resultScreen > p,
+  .result-hero,.result-grid,.comment-box,.no-print { display:none!important; }
+  .container { width:100%;margin:0; }
+  #resultScreen { display:block!important;border:0;box-shadow:none;padding:0;margin:0; }
+  .print-only { display:block!important; }
+  .print-company,.print-title { text-align:center;font-weight:bold; }
+  .print-company { font-size:15px; }
+  .print-title { font-size:23px;margin:20px 0; }
+  .print-table { width:100%;border-collapse:collapse; }
+  .print-table th,.print-table td { border:1px solid #555;padding:10px;text-align:left;font-size:12px; }
+  .print-table th { width:32%;background:#edf1f5!important; }
+  .print-big-score { text-align:center;font-size:25px;font-weight:bold;margin:20px; }
+  .print-comment { border:1px solid #888;padding:13px;line-height:1.8;font-size:12px;margin-top:20px; }
+  .print-footer { text-align:right;margin-top:20px;font-size:11px; }
 }
-
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:2px;
-}
+footer { text-align:center;padding:25px;color:var(--muted);font-size:11px;letter-spacing:2px; }
 
 @media(max-width:800px) {
-  .question-layout {
-    grid-template-columns:1fr;
-  }
+  .question-layout { grid-template-columns:1fr; }
+}
+@media(max-width:650px) {
+  .app-header { padding:12px 4%; }
+  .brand-name { font-size:15px; }
+  .brand-sub { font-size:8px; }
+  .header-btn { padding:9px;font-size:11px; }
+  .container { margin-top:20px; }
+  .card { padding:17px; }
+  .welcome { padding:25px; }
+  .welcome h1 { font-size:22px; }
+  .stats-grid,.exam-grid { grid-template-columns:1fr; }
+  .stat-card { padding:14px; }
+  .stat-number { font-size:22px; }
+  .question-panel,.passage-panel { padding:17px; }
+  .exam-actions { flex-direction:column; }
+  .result-grid { grid-template-columns:1fr 1fr; }
 }
 
-@media(max-width:650px) {
-  .app-header {
-    padding:12px 4%;
-  }
-
-  .brand-name {
-    font-size:15px;
-  }
-
-  .brand-sub {
-    font-size:8px;
-  }
-
-  .header-btn {
-    padding:9px;
-    font-size:11px;
-  }
-
-  .container {
-    margin-top:20px;
-  }
-
-  .card {
-    padding:17px;
-  }
-
-  .welcome {
-    padding:25px;
-  }
-
-  .welcome h1 {
-    font-size:22px;
-  }
-
-  .stats-grid {
-    grid-template-columns:1fr;
-    gap:9px;
-  }
-
-  .stat-card {
-    padding:14px;
-  }
-
-  .stat-number {
-    font-size:22px;
-  }
-
-  .exam-grid {
-    grid-template-columns:1fr;
-  }
-
-  .exam-header {
-    align-items:flex-start;
-  }
-
-  .timer {
-    font-size:19px;
-  }
-
-  .question-panel,
-  .passage-panel {
-    padding:17px;
-  }
-
-  .exam-actions {
-    flex-direction:column;
-  }
-
-  .result-grid {
-    grid-template-columns:1fr 1fr;
-  }
+/* 提供終了のお知らせ */
+.service-notice {
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;background:#f3f6fb;color:#17243b;
+}
+.service-notice-box {
+  width:min(560px,100%);background:white;
+  border:1px solid #e0e6ef;border-radius:20px;
+  padding:35px;box-shadow:0 15px 50px #0002;text-align:center;
+}
+.service-notice-label {
+  display:inline-block;padding:7px 14px;border-radius:30px;
+  background:#fff0f0;color:#c53645;font-size:12px;
+  font-weight:900;letter-spacing:1px;margin-bottom:20px;
+}
+.service-notice-box h1 { font-size:25px;line-height:1.5;margin:0 0 22px; }
+.service-notice-box p { font-size:14px;line-height:2;color:#526078;margin:12px 0; }
+.service-notice-date { font-size:22px!important;font-weight:900;color:#c53645!important;margin:24px 0!important; }
+.service-notice-button {
+  width:100%;padding:15px;margin-top:20px;border-radius:11px;
+  background:#315eea;color:white;font-weight:900;font-size:16px;
+}
+.service-notice-company { margin-top:25px!important;font-size:11px!important;color:#8a96a8!important; }
+@media(max-width:600px) {
+  .service-notice-box { padding:25px 20px; }
+  .service-notice-box h1 { font-size:21px; }
 }
 </style>
 </head>
 
 <body>
+
+<!-- 提供終了のお知らせ -->
+<div id="serviceNotice" class="service-notice">
+  <div class="service-notice-box">
+    <div class="service-notice-label">IMPORTANT NOTICE</div>
+    <h1>ORBiSテストCBT<br>提供終了のお知らせ</h1>
+    <p>
+      平素よりORBiSテストCBTをご利用いただき、
+      誠にありがとうございます。
+    </p>
+    <p>
+      本サービスは、下記の日程をもちまして
+      提供を終了いたします。
+    </p>
+    <p class="service-notice-date">2027年3月31日（水）</p>
+    <p>
+      これまでご利用いただきました皆様に、
+      心より御礼申し上げます。
+    </p>
+    <button id="noticeOkButton" class="service-notice-button">
+      OK
+    </button>
+    <p class="service-notice-company">株式会社ゲートスクエア</p>
+  </div>
+</div>
 
 <header class="app-header">
   <div class="brand">
@@ -885,7 +294,6 @@ footer {
       <div class="brand-sub">GATE SQUARE EXAMINATION</div>
     </div>
   </div>
-
   <div class="header-actions">
     <button class="header-btn" id="themeButton">☀ / ☾</button>
     <button class="header-btn hidden" id="logoutButton">ログアウト</button>
@@ -894,49 +302,32 @@ footer {
 
 <main class="container">
 
-<!-- LOGIN -->
 <section id="loginScreen" class="login-wrap">
   <div class="login-logo">
     <div class="big">ORBiS CBT</div>
     <p>ONLINE EXAMINATION SYSTEM</p>
   </div>
-
   <div class="card login-card">
     <h2>受験者ログイン</h2>
     <p class="login-description">
       GATE SQUARE オンライン試験システム<br>
       登録済みのアカウントでログインしてください。
     </p>
-
     <div class="field">
       <label for="email">メールアドレス</label>
-      <input id="email" type="email"
-        autocomplete="username"
-        placeholder="example@email.com">
+      <input id="email" type="email" autocomplete="username" placeholder="example@email.com">
     </div>
-
     <div class="field">
       <label for="password">パスワード</label>
-      <input id="password" type="password"
-        autocomplete="current-password"
-        placeholder="パスワード">
+      <input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
     </div>
-
-    <button class="primary-btn full" id="loginButton">
-      ログインする →
-    </button>
-
+    <button class="primary-btn full" id="loginButton">ログインする →</button>
     <p id="loginError" class="error"></p>
   </div>
-
-  <div class="login-footer">
-    GATE SQUARE · ORBiS CBT SYSTEM
-  </div>
+  <div class="login-footer">GATE SQUARE · ORBiS CBT SYSTEM</div>
 </section>
 
-<!-- HOME -->
 <section id="homeScreen" class="hidden">
-
   <div class="card welcome">
     <div class="welcome-tag">STUDENT PORTAL</div>
     <h1 id="welcomeName">こんにちは！</h1>
@@ -949,12 +340,10 @@ footer {
       <div class="stat-label">公開中の試験</div>
       <div class="stat-number" id="examCount">0</div>
     </div>
-
     <div class="stat-card">
       <div class="stat-label">受験可能な状態</div>
       <div class="stat-number">ONLINE</div>
     </div>
-
     <div class="stat-card">
       <div class="stat-label">ログインアカウント</div>
       <div class="stat-number" style="font-size:13px" id="accountEmail">-</div>
@@ -966,19 +355,12 @@ footer {
       <h2>受験可能な試験</h2>
       <span class="muted small">EXAM LIST</span>
     </div>
-
-    <div id="examList" class="exam-grid">
-      読み込み中...
-    </div>
-
+    <div id="examList" class="exam-grid">読み込み中...</div>
     <p id="examError" class="error"></p>
   </div>
 
   <div class="card">
-    <div class="section-heading">
-      <h2>受験に関する注意事項</h2>
-    </div>
-
+    <div class="section-heading"><h2>受験に関する注意事項</h2></div>
     <div class="anti-cheat">
       <strong>不正行為防止に関する重要なお知らせ</strong><br>
       試験中のAIツール、検索エンジン、外部サイト、
@@ -990,23 +372,18 @@ footer {
   <div class="card">
     <h2>システム情報</h2>
     <p class="muted small">
-      ORBiS CBTは株式会社ゲートスクエアが運営する
-      オンライン試験システムです。
+      ORBiS CBTは株式会社ゲートスクエアが運営するオンライン試験システムです。
     </p>
     <p class="muted small">VERSION 2.0 · GATE SQUARE</p>
   </div>
-
 </section>
 
-<!-- LOADING -->
 <section id="loadingScreen" class="card hidden">
   <h2>処理しています</h2>
   <p id="loadingMessage" class="muted">しばらくお待ちください。</p>
 </section>
 
-<!-- EXAM -->
 <section id="examScreen" class="hidden">
-
   <div class="card">
     <div class="exam-header">
       <div>
@@ -1014,15 +391,12 @@ footer {
         <h2 id="activeExamTitle">試験名</h2>
         <p class="muted small" id="questionCounter"></p>
       </div>
-
       <div id="timer" class="timer">--:--</div>
     </div>
-
     <div class="progress-info">
       <span>回答進捗</span>
       <span id="progressText">0%</span>
     </div>
-
     <div class="progress-track">
       <div id="progressBar" class="progress-fill"></div>
     </div>
@@ -1033,42 +407,25 @@ footer {
       <h2>問題ナビゲーション</h2>
       <span class="muted small">QUESTION NAVIGATION</span>
     </div>
-
     <div id="questionNav" class="question-nav"></div>
-
-    <p class="muted small">
-      緑色：回答済み ／ 枠線：現在の問題
-    </p>
+    <p class="muted small">緑色：回答済み ／ 枠線：現在の問題</p>
   </div>
 
   <div class="card">
     <div id="questionArea"></div>
-
     <div class="exam-actions">
-      <button id="previousButton" class="secondary-btn">
-        ← 前の問題
-      </button>
-
-      <button id="nextButton" class="primary-btn">
-        次の問題 →
-      </button>
+      <button id="previousButton" class="secondary-btn">← 前の問題</button>
+      <button id="nextButton" class="primary-btn">次の問題 →</button>
     </div>
-
     <button id="submitButton" class="danger-btn full" style="margin-top:22px">
       試験を終了して提出する
     </button>
-
     <p id="submitError" class="error"></p>
-    <p class="muted small">
-      ※提出後は回答を変更できません。
-    </p>
+    <p class="muted small">※提出後は回答を変更できません。</p>
   </div>
-
 </section>
 
-<!-- RESULT -->
 <section id="resultScreen" class="hidden">
-
   <div class="card">
     <div class="result-hero">
       <h2>EXAMINATION COMPLETED</h2>
@@ -1078,35 +435,12 @@ footer {
     </div>
 
     <div class="result-grid">
-      <div class="result-item">
-        <span>試験名</span>
-        <strong id="resultExam">-</strong>
-      </div>
-
-      <div class="result-item">
-        <span>正答数</span>
-        <strong id="resultCorrect">-</strong>
-      </div>
-
-      <div class="result-item">
-        <span>問題数</span>
-        <strong id="resultQuestions">-</strong>
-      </div>
-
-      <div class="result-item">
-        <span>参考平均点</span>
-        <strong id="resultAverage">-</strong>
-      </div>
-
-      <div class="result-item">
-        <span>平均点との差</span>
-        <strong id="resultDifference">-</strong>
-      </div>
-
-      <div class="result-item">
-        <span>受験者</span>
-        <strong id="resultStudent">-</strong>
-      </div>
+      <div class="result-item"><span>試験名</span><strong id="resultExam">-</strong></div>
+      <div class="result-item"><span>正答数</span><strong id="resultCorrect">-</strong></div>
+      <div class="result-item"><span>問題数</span><strong id="resultQuestions">-</strong></div>
+      <div class="result-item"><span>参考平均点</span><strong id="resultAverage">-</strong></div>
+      <div class="result-item"><span>平均点との差</span><strong id="resultDifference">-</strong></div>
+      <div class="result-item"><span>受験者</span><strong id="resultStudent">-</strong></div>
     </div>
 
     <h2>試験講評</h2>
@@ -1115,7 +449,6 @@ footer {
     <div id="printArea" class="print-only">
       <div class="print-company">株式会社ゲートスクエア</div>
       <div class="print-title">ORBiS CBT 成績表</div>
-
       <table class="print-table">
         <tbody>
           <tr><th>受験者氏名</th><td id="pName"></td></tr>
@@ -1129,91 +462,98 @@ footer {
           <tr><th>平均点との差</th><td id="pDifference"></td></tr>
         </tbody>
       </table>
-
       <div class="print-big-score" id="pBigScore"></div>
       <div class="print-comment" id="pComment"></div>
       <div class="print-footer">株式会社ゲートスクエア</div>
     </div>
 
-    <button id="printButton" class="primary-btn full no-print">
-      成績表を印刷する
-    </button>
-
-    <button id="backHomeButton" class="secondary-btn full no-print"
-      style="margin-top:12px">
+    <button id="printButton" class="primary-btn full no-print">成績表を印刷する</button>
+    <button id="backHomeButton" class="secondary-btn full no-print" style="margin-top:12px">
       試験一覧へ戻る
     </button>
   </div>
-
 </section>
 
 </main>
 
-<footer>
-  ORBiS CBT · GATE SQUARE · ONLINE EXAMINATION SYSTEM
-</footer>
+<footer>ORBiS CBT · GATE SQUARE · ONLINE EXAMINATION SYSTEM</footer>
 
 <script>
 "use strict";
 
 /* =========================================
-   1. SUPABASE
+   提供終了日時
+   日本時間 2027年4月1日 00:00以降は利用停止
 ========================================= */
 
-const SUPABASE_URL =
-  "https://hxrtpftlklgwesvanlpk.supabase.co";
+const SERVICE_END = new Date("2027-04-01T00:00:00+09:00").getTime();
 
-const SUPABASE_KEY =
-  "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
+function isServiceEnded() {
+  return Date.now() >= SERVICE_END;
+}
+
+function initializeServiceNotice() {
+  const notice = document.getElementById("serviceNotice");
+  const okButton = document.getElementById("noticeOkButton");
+
+  if (isServiceEnded()) {
+    okButton.classList.add("hidden");
+    notice.style.display = "flex";
+    document.querySelector("header").classList.add("hidden");
+    document.querySelector("main").classList.add("hidden");
+    document.querySelector("footer").classList.add("hidden");
+    return false;
+  }
+
+  notice.style.display = "flex";
+
+  okButton.addEventListener("click", () => {
+    notice.style.display = "none";
+    initialize();
+  });
+
+  return true;
+}
+
+/* =========================================
+   SUPABASE
+========================================= */
+
+const SUPABASE_URL = "https://hxrtpftlklgwesvanlpk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_b1tG9o1bXMzZBXGHBJZhZA_Ak-KYmnZ";
 
 const db = window.supabase
-  ? window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    )
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
 
 /* =========================================
-   2. STATE
+   STATE
 ========================================= */
 
 let currentUser = null;
-let currentMember = {
-  full_name:"",
-  member_number:""
-};
-
+let currentMember = { full_name:"", member_number:"" };
 let currentExam = null;
 let currentAttemptId = null;
-
 let questions = [];
 let answers = {};
-
 let currentQuestionIndex = 0;
 let deadline = null;
 let timerId = null;
-
 let submitting = false;
 let resultSnapshot = null;
 
 const $ = id => document.getElementById(id);
 
 function storageKey() {
-  return currentUser
-    ? "orbis_cbt_v2_" + currentUser.id
-    : null;
+  return currentUser ? "orbis_cbt_v2_" + currentUser.id : null;
 }
 
 /* =========================================
-   3. THEME
+   THEME
 ========================================= */
 
 function setTheme(theme) {
-  document.body.classList.toggle(
-    "dark",
-    theme === "dark"
-  );
-
+  document.body.classList.toggle("dark",theme === "dark");
   localStorage.setItem("orbis_theme",theme);
 }
 
@@ -1230,22 +570,15 @@ $("themeButton").addEventListener("click",()=>{
 initializeTheme();
 
 /* =========================================
-   4. SCREEN
+   SCREEN
 ========================================= */
 
-const screens = [
-  "loginScreen",
-  "homeScreen",
-  "loadingScreen",
-  "examScreen",
-  "resultScreen"
-];
+const screens = ["loginScreen","homeScreen","loadingScreen","examScreen","resultScreen"];
 
 function showScreen(id) {
-  screens.forEach(screen=>{
-    $(screen).classList.add("hidden");
-  });
+  if (isServiceEnded()) return;
 
+  screens.forEach(screen => $(screen).classList.add("hidden"));
   $(id).classList.remove("hidden");
 
   $("logoutButton").classList.toggle(
@@ -1262,13 +595,11 @@ function setLoading(message) {
 }
 
 /* =========================================
-   5. LOCAL SAVE
+   LOCAL SAVE
 ========================================= */
 
 function saveLocalState() {
-  if (!currentUser || !currentAttemptId || !currentExam) {
-    return;
-  }
+  if (!currentUser || !currentAttemptId || !currentExam) return;
 
   const state = {
     attemptId:currentAttemptId,
@@ -1278,29 +609,25 @@ function saveLocalState() {
   };
 
   try {
-    localStorage.setItem(
-      storageKey(),
-      JSON.stringify(state)
-    );
+    localStorage.setItem(storageKey(),JSON.stringify(state));
   } catch(error) {
     console.error(error);
   }
 }
 
 function clearLocalState() {
-  if (!currentUser) return;
-
-  localStorage.removeItem(storageKey());
+  if (currentUser) localStorage.removeItem(storageKey());
 }
 
 /* =========================================
-   6. LOGIN
+   LOGIN
 ========================================= */
 
 async function login() {
+  if (isServiceEnded()) return;
+
   if (!db) {
-    $("loginError").textContent =
-      "Supabaseに接続できません。";
+    $("loginError").textContent = "Supabaseに接続できません。";
     return;
   }
 
@@ -1308,36 +635,24 @@ async function login() {
   const password = $("password").value;
 
   if (!email || !password) {
-    $("loginError").textContent =
-      "メールアドレスとパスワードを入力してください。";
+    $("loginError").textContent = "メールアドレスとパスワードを入力してください。";
     return;
   }
 
   const button = $("loginButton");
-
   button.disabled = true;
   button.textContent = "ログイン中...";
-
   $("loginError").textContent = "";
 
   try {
-    const {data,error} =
-      await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
+    const {data,error} = await db.auth.signInWithPassword({email,password});
     if (error) throw error;
 
     currentUser = data.user;
-
     await loadHome();
-
   } catch(error) {
-    $("loginError").textContent =
-      "ログインできません：" + error.message;
+    $("loginError").textContent = "ログインできません：" + error.message;
     showScreen("loginScreen");
-
   } finally {
     button.disabled = false;
     button.textContent = "ログインする →";
@@ -1345,7 +660,7 @@ async function login() {
 }
 
 /* =========================================
-   7. LOGOUT
+   LOGOUT
 ========================================= */
 
 async function logout() {
@@ -1357,7 +672,6 @@ async function logout() {
   if (!confirm("ログアウトしますか？")) return;
 
   const {error} = await db.auth.signOut();
-
   if (error) {
     alert(error.message);
     return;
@@ -1366,19 +680,15 @@ async function logout() {
   currentUser = null;
   currentExam = null;
   currentAttemptId = null;
-
   showScreen("loginScreen");
 }
 
 /* =========================================
-   8. MEMBER
+   MEMBER
 ========================================= */
 
 async function loadMember() {
-  currentMember = {
-    full_name:"",
-    member_number:""
-  };
+  currentMember = {full_name:"",member_number:""};
 
   const {data,error} = await db
     .from("members")
@@ -1395,11 +705,11 @@ async function loadMember() {
 }
 
 /* =========================================
-   9. HOME
+   HOME
 ========================================= */
 
 async function loadHome() {
-  if (!currentUser) return;
+  if (!currentUser || isServiceEnded()) return;
 
   setLoading("受験者情報を読み込んでいます...");
 
@@ -1410,65 +720,49 @@ async function loadHome() {
       "こんにちは！" +
       (currentMember.full_name ||
        currentUser.user_metadata?.full_name ||
-       "受験者") +
-      "さん";
+       "受験者") + "さん";
 
     $("welcomeNumber").textContent =
       currentMember.member_number
         ? "受験番号：" + currentMember.member_number
         : "";
 
-    $("accountEmail").textContent =
-      currentUser.email || "";
+    $("accountEmail").textContent = currentUser.email || "";
 
     const {data:exams,error} = await db
       .from("exams")
-      .select(
-        "id,exam_code,title,description,duration_minutes,total_questions"
-      )
+      .select("id,exam_code,title,description,duration_minutes,total_questions")
       .eq("is_active",true)
       .order("exam_code");
 
     if (error) throw error;
 
     renderExamList(exams || []);
-
     await restoreActiveAttempt(exams || []);
-
     showScreen("homeScreen");
 
   } catch(error) {
     showScreen("homeScreen");
-    $("examError").textContent =
-      "試験情報の取得に失敗しました：" + error.message;
+    $("examError").textContent = "試験情報の取得に失敗しました：" + error.message;
   }
 }
 
 /* =========================================
-   10. EXAM LIST
+   EXAM LIST
 ========================================= */
 
 function renderExamList(exams) {
   const area = $("examList");
   area.replaceChildren();
-
   $("examCount").textContent = exams.length;
 
   if (!exams.length) {
-    area.textContent =
-      "現在、公開されている試験はありません。";
+    area.textContent = "現在、公開されている試験はありません。";
   }
 
-  exams.forEach(exam=>{
+  exams.forEach(exam => {
     const card = document.createElement("article");
     card.className = "exam-card";
-
-    card.innerHTML = `
-      <div class="exam-top">
-        <div class="exam-icon">📘</div>
-        <span class="status">受験可能</span>
-      </div>
-    `;
 
     const title = document.createElement("h3");
     title.textContent = exam.title;
@@ -1481,12 +775,10 @@ function renderExamList(exams) {
     meta.className = "exam-meta";
 
     const duration = document.createElement("span");
-    duration.textContent =
-      "◷ " + exam.duration_minutes + "分";
+    duration.textContent = "◷ " + exam.duration_minutes + "分";
 
     const count = document.createElement("span");
-    count.textContent =
-      "▤ " + exam.total_questions + "問";
+    count.textContent = "▤ " + exam.total_questions + "問";
 
     meta.append(duration,count);
 
@@ -1508,7 +800,7 @@ function renderExamList(exams) {
     ["オルビス M5","順次開発中"]
   ];
 
-  planned.forEach(item=>{
+  planned.forEach(item => {
     const card = document.createElement("article");
     card.className = "exam-card planned-card";
 
@@ -1529,19 +821,18 @@ function renderExamList(exams) {
 }
 
 /* =========================================
-   11. BEGIN EXAM
+   BEGIN EXAM
 ========================================= */
 
 async function beginExam(exam) {
+  if (isServiceEnded()) return;
+
   if (currentAttemptId) {
     alert("すでに受験中の試験があります。");
     return;
   }
 
-  if (!confirm(
-    exam.title +
-    "\n試験を開始しますか？\n開始すると制限時間が進みます。"
-  )) return;
+  if (!confirm(exam.title + "\n試験を開始しますか？\n開始すると制限時間が進みます。")) return;
 
   setLoading("受験資格を確認しています...");
 
@@ -1554,15 +845,11 @@ async function beginExam(exam) {
     if (error) throw error;
 
     const result = Array.isArray(data) ? data[0] : data;
+    const attemptId = typeof result === "string"
+      ? result
+      : result?.attempt_id;
 
-    const attemptId =
-      typeof result === "string"
-        ? result
-        : result?.attempt_id;
-
-    if (!attemptId) {
-      throw new Error("受験IDを取得できませんでした。");
-    }
+    if (!attemptId) throw new Error("受験IDを取得できませんでした。");
 
     currentExam = exam;
     currentAttemptId = attemptId;
@@ -1576,13 +863,10 @@ async function beginExam(exam) {
     submitting = false;
 
     await loadQuestions(exam.id);
-
     saveLocalState();
 
     $("activeExamTitle").textContent = exam.title;
-
     showScreen("examScreen");
-
     renderQuestion();
     startTimer();
 
@@ -1590,38 +874,30 @@ async function beginExam(exam) {
     currentExam = null;
     currentAttemptId = null;
     deadline = null;
-
     await loadHome();
-
-    $("examError").textContent =
-      "試験を開始できません：" + error.message;
+    $("examError").textContent = "試験を開始できません：" + error.message;
   }
 }
 
 /* =========================================
-   12. QUESTIONS
+   QUESTIONS
 ========================================= */
 
 async function loadQuestions(examId) {
   const {data,error} = await db
     .from("questions")
-    .select(
-      "id,question_number,question_text,passage_text,choices,points"
-    )
+    .select("id,question_number,question_text,passage_text,choices,points")
     .eq("exam_id",examId)
     .order("question_number");
 
   if (error) throw error;
-
-  if (!data || !data.length) {
-    throw new Error("問題が登録されていません。");
-  }
+  if (!data || !data.length) throw new Error("問題が登録されていません。");
 
   questions = data;
 }
 
 /* =========================================
-   13. QUESTION DISPLAY
+   QUESTION DISPLAY
 ========================================= */
 
 function renderQuestion() {
@@ -1643,8 +919,7 @@ function renderQuestion() {
 
   const passageText = document.createElement("div");
   passageText.className = "passage-content";
-  passageText.textContent =
-    q.passage_text || "この問題に共通の資料はありません。";
+  passageText.textContent = q.passage_text || "この問題に共通の資料はありません。";
 
   passage.append(passageLabel,passageText);
 
@@ -1653,13 +928,11 @@ function renderQuestion() {
 
   const label = document.createElement("div");
   label.className = "panel-label";
-  label.textContent =
-    "QUESTION " + String(q.question_number).padStart(2,"0");
+  label.textContent = "QUESTION " + String(q.question_number).padStart(2,"0");
 
   const title = document.createElement("div");
   title.className = "question-title";
-  title.textContent =
-    "第" + q.question_number + "問";
+  title.textContent = "第" + q.question_number + "問";
 
   const text = document.createElement("div");
   text.className = "question-text";
@@ -1670,7 +943,7 @@ function renderQuestion() {
   const saved = answers[q.id] ?? "";
 
   if (Array.isArray(q.choices) && q.choices.length) {
-    q.choices.forEach(choice=>{
+    q.choices.forEach(choice => {
       const row = document.createElement("label");
       row.className = "choice";
 
@@ -1692,7 +965,6 @@ function renderQuestion() {
       row.append(radio,span);
       question.appendChild(row);
     });
-
   } else {
     const textarea = document.createElement("textarea");
     textarea.className = "question-answer";
@@ -1712,46 +984,36 @@ function renderQuestion() {
   area.appendChild(layout);
 
   $("questionCounter").textContent =
-    "問題 " + (currentQuestionIndex + 1) +
-    " / " + questions.length;
+    "問題 " + (currentQuestionIndex + 1) + " / " + questions.length;
 
-  const answered = questions.filter(q=>
-    answers[q.id] !== undefined &&
-    String(answers[q.id]).trim() !== ""
+  const answered = questions.filter(q =>
+    answers[q.id] !== undefined && String(answers[q.id]).trim() !== ""
   ).length;
 
-  const progress =
-    Math.round(answered / questions.length * 100);
-
+  const progress = Math.round(answered / questions.length * 100);
   $("progressBar").style.width = progress + "%";
-  $("progressText").textContent =
-    progress + "% 回答済み";
+  $("progressText").textContent = progress + "% 回答済み";
 
   updateNavigation();
 }
 
 /* =========================================
-   14. NAVIGATION
+   NAVIGATION
 ========================================= */
 
 function updateNavigation() {
   const nav = $("questionNav");
   nav.replaceChildren();
 
-  questions.forEach((q,index)=>{
+  questions.forEach((q,index) => {
     const button = document.createElement("button");
     button.textContent = q.question_number;
 
-    if (
-      answers[q.id] !== undefined &&
-      String(answers[q.id]).trim() !== ""
-    ) {
+    if (answers[q.id] !== undefined && String(answers[q.id]).trim() !== "") {
       button.classList.add("answered");
     }
 
-    if (index === currentQuestionIndex) {
-      button.classList.add("current");
-    }
+    if (index === currentQuestionIndex) button.classList.add("current");
 
     button.addEventListener("click",()=>{
       currentQuestionIndex = index;
@@ -1761,26 +1023,21 @@ function updateNavigation() {
     nav.appendChild(button);
   });
 
-  $("previousButton").disabled =
-    currentQuestionIndex === 0;
-
-  $("nextButton").disabled =
-    currentQuestionIndex === questions.length - 1;
+  $("previousButton").disabled = currentQuestionIndex === 0;
+  $("nextButton").disabled = currentQuestionIndex === questions.length - 1;
 }
 
 function moveQuestion(direction) {
   const next = currentQuestionIndex + direction;
-
   if (next < 0 || next >= questions.length) return;
 
   currentQuestionIndex = next;
   renderQuestion();
-
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* =========================================
-   15. TIMER
+   TIMER
 ========================================= */
 
 function startTimer() {
@@ -1789,7 +1046,6 @@ function startTimer() {
 
   timerId = setInterval(()=>{
     updateTimer();
-
     if (deadline && Date.now() >= deadline) {
       clearInterval(timerId);
       submitExam(true);
@@ -1801,7 +1057,6 @@ function updateTimer() {
   if (!deadline) return;
 
   const remaining = Math.max(0,deadline-Date.now());
-
   const total = Math.ceil(remaining/1000);
   const minutes = Math.floor(total/60);
   const seconds = total%60;
@@ -1810,14 +1065,11 @@ function updateTimer() {
     String(minutes).padStart(2,"0") + ":" +
     String(seconds).padStart(2,"0");
 
-  $("timer").classList.toggle(
-    "warning",
-    remaining <= 300000
-  );
+  $("timer").classList.toggle("warning",remaining <= 300000);
 }
 
 /* =========================================
-   16. RESTORE EXAM
+   RESTORE EXAM
 ========================================= */
 
 async function restoreActiveAttempt(exams) {
@@ -1826,9 +1078,7 @@ async function restoreActiveAttempt(exams) {
   try {
     const raw = localStorage.getItem(storageKey());
     if (!raw) return;
-
     saved = JSON.parse(raw);
-
   } catch(error) {
     clearLocalState();
     return;
@@ -1840,13 +1090,7 @@ async function restoreActiveAttempt(exams) {
   }
 
   const exam = exams.find(x=>x.id === saved.examId);
-
-  if (!exam) {
-    clearLocalState();
-    return;
-  }
-
-  if (Date.now() >= Number(saved.deadline)) {
+  if (!exam || Date.now() >= Number(saved.deadline)) {
     clearLocalState();
     return;
   }
@@ -1863,7 +1107,6 @@ async function restoreActiveAttempt(exams) {
     await loadQuestions(exam.id);
 
     $("activeExamTitle").textContent = exam.title;
-
     showScreen("examScreen");
     renderQuestion();
     startTimer();
@@ -1871,21 +1114,19 @@ async function restoreActiveAttempt(exams) {
   } catch(error) {
     console.error(error);
     showScreen("homeScreen");
-    $("examError").textContent =
-      "試験の復元に失敗しました：" + error.message;
+    $("examError").textContent = "試験の復元に失敗しました：" + error.message;
   }
 }
 
 /* =========================================
-   17. SUBMIT CONFIRM
+   SUBMIT CONFIRM
 ========================================= */
 
 function confirmSubmit() {
   if (submitting) return;
 
-  const unanswered = questions.filter(q=>
-    answers[q.id] === undefined ||
-    String(answers[q.id]).trim() === ""
+  const unanswered = questions.filter(q =>
+    answers[q.id] === undefined || String(answers[q.id]).trim() === ""
   ).length;
 
   const message =
@@ -1893,13 +1134,11 @@ function confirmSubmit() {
     "未回答：" + unanswered + "問\n" +
     "提出後は回答を変更できません。";
 
-  if (confirm(message)) {
-    submitExam(false);
-  }
+  if (confirm(message)) submitExam(false);
 }
 
 /* =========================================
-   18. REFERENCE STATS
+   REFERENCE STATS
 ========================================= */
 
 function seededNumber(seed,min,max,salt) {
@@ -1911,15 +1150,11 @@ function seededNumber(seed,min,max,salt) {
     h = Math.imul(h,16777619);
   }
 
-  return Math.floor(
-    min + ((h>>>0)/4294967295)*(max-min+1)
-  );
+  return Math.floor(min + ((h>>>0)/4294967295)*(max-min+1));
 }
 
 function getReferenceStats(examId) {
-  return {
-    average:seededNumber(examId,60,80,"average")
-  };
+  return {average:seededNumber(examId,60,80,"average")};
 }
 
 function getComment(score) {
@@ -1939,7 +1174,7 @@ function getComment(score) {
 }
 
 /* =========================================
-   19. SUBMIT EXAM
+   SUBMIT EXAM
 ========================================= */
 
 async function submitExam(automatic) {
@@ -1955,13 +1190,10 @@ async function submitExam(automatic) {
   );
 
   try {
-    const {data,error} = await db.rpc(
-      "submit_exam",
-      {
-        p_attempt_id:currentAttemptId,
-        p_answers:answers
-      }
-    );
+    const {data,error} = await db.rpc("submit_exam",{
+      p_attempt_id:currentAttemptId,
+      p_answers:answers
+    });
 
     if (error) throw error;
 
@@ -1972,36 +1204,22 @@ async function submitExam(automatic) {
     }
 
     const correct = Number(result.correct_count);
-
-    if (!Number.isFinite(correct)) {
-      throw new Error("正答数が不正です。");
-    }
+    if (!Number.isFinite(correct)) throw new Error("正答数が不正です。");
 
     const count = questions.length;
-
-    const score = Math.round(
-      correct / Math.max(count,1) * 100
-    );
-
+    const score = Math.round(correct / Math.max(count,1) * 100);
     const reference = getReferenceStats(currentExam.id);
 
     resultSnapshot = {
       examTitle:currentExam.title,
-      fullName:
-        currentMember.full_name ||
-        currentUser.user_metadata?.full_name ||
-        "氏名未登録",
-      memberNumber:
-        currentMember.member_number ||
-        "受験番号未登録",
+      fullName:currentMember.full_name ||
+        currentUser.user_metadata?.full_name || "氏名未登録",
+      memberNumber:currentMember.member_number || "受験番号未登録",
       correct,
       count,
       score,
       average:reference.average,
-      date:new Date().toLocaleString(
-        "ja-JP",
-        {timeZone:"Asia/Tokyo"}
-      ),
+      date:new Date().toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}),
       comment:getComment(score)
     };
 
@@ -2019,7 +1237,6 @@ async function submitExam(automatic) {
 
   } catch(error) {
     submitting = false;
-
     showScreen("examScreen");
 
     $("submitError").textContent =
@@ -2029,7 +1246,7 @@ async function submitExam(automatic) {
 }
 
 /* =========================================
-   20. RESULT
+   RESULT
 ========================================= */
 
 function renderResult() {
@@ -2038,20 +1255,13 @@ function renderResult() {
 
   const difference = r.score-r.average;
 
-  $("resultScore").innerHTML =
-    r.score + "<small>点</small>";
-
+  $("resultScore").innerHTML = r.score + "<small>点</small>";
   $("resultExam").textContent = r.examTitle;
   $("resultCorrect").textContent = r.correct + "問";
   $("resultQuestions").textContent = r.count + "問";
   $("resultAverage").textContent = r.average + "点（参考）";
-
-  $("resultDifference").textContent =
-    (difference >= 0 ? "+" : "") +
-    difference + "点";
-
+  $("resultDifference").textContent = (difference >= 0 ? "+" : "") + difference + "点";
   $("resultStudent").textContent = r.fullName;
-
   $("resultComment").textContent = r.comment;
 
   $("pName").textContent = r.fullName;
@@ -2062,18 +1272,13 @@ function renderResult() {
   $("pCorrect").textContent = r.correct + "問";
   $("pScore").textContent = r.score + "点／100点";
   $("pAverage").textContent = r.average + "点（参考）";
-  $("pDifference").textContent =
-    (difference >= 0 ? "+" : "") + difference + "点";
-
-  $("pBigScore").textContent =
-    r.score + "点／100点";
-
-  $("pComment").textContent =
-    "講評：" + r.comment;
+  $("pDifference").textContent = (difference >= 0 ? "+" : "") + difference + "点";
+  $("pBigScore").textContent = r.score + "点／100点";
+  $("pComment").textContent = "講評：" + r.comment;
 }
 
 /* =========================================
-   21. PRINT
+   PRINT
 ========================================= */
 
 function printResult() {
@@ -2081,12 +1286,11 @@ function printResult() {
     alert("成績情報がありません。");
     return;
   }
-
   window.print();
 }
 
 /* =========================================
-   22. BACK HOME
+   BACK HOME
 ========================================= */
 
 async function backHome() {
@@ -2096,26 +1300,25 @@ async function backHome() {
   answers = {};
   deadline = null;
   submitting = false;
-
   clearInterval(timerId);
-
   await loadHome();
 }
 
 /* =========================================
-   23. INITIALIZE
+   INITIALIZE
 ========================================= */
 
 async function initialize() {
+  if (isServiceEnded()) return;
+
   if (!db) {
-    $("loginError").textContent =
-      "Supabaseライブラリを読み込めません。";
+    $("loginError").textContent = "Supabaseライブラリを読み込めません。";
+    showScreen("loginScreen");
     return;
   }
 
   try {
     const {data,error} = await db.auth.getSession();
-
     if (error) throw error;
 
     if (data.session) {
@@ -2127,46 +1330,28 @@ async function initialize() {
 
   } catch(error) {
     showScreen("loginScreen");
-    $("loginError").textContent =
-      "接続エラー：" + error.message;
+    $("loginError").textContent = "接続エラー：" + error.message;
   }
 }
 
 /* =========================================
-   24. EVENTS
+   EVENTS
 ========================================= */
 
 $("loginButton").addEventListener("click",login);
-
 $("logoutButton").addEventListener("click",logout);
+$("previousButton").addEventListener("click",()=>moveQuestion(-1));
+$("nextButton").addEventListener("click",()=>moveQuestion(1));
+$("submitButton").addEventListener("click",confirmSubmit);
+$("backHomeButton").addEventListener("click",backHome);
+$("printButton").addEventListener("click",printResult);
 
-$("previousButton").addEventListener(
-  "click",()=>moveQuestion(-1)
-);
+$("password").addEventListener("keydown",event=>{
+  if (event.key === "Enter") login();
+});
 
-$("nextButton").addEventListener(
-  "click",()=>moveQuestion(1)
-);
-
-$("submitButton").addEventListener(
-  "click",confirmSubmit
-);
-
-$("backHomeButton").addEventListener(
-  "click",backHome
-);
-
-$("printButton").addEventListener(
-  "click",printResult
-);
-
-$("password").addEventListener(
-  "keydown",event=>{
-    if (event.key === "Enter") login();
-  }
-);
-
-initialize();
+/* 提供終了チェックを最優先 */
+initializeServiceNotice();
 
 </script>
 </body>
